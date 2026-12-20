@@ -1,0 +1,25 @@
+Cuda compilation tools, release 13.0, V13.0.88
+_Z8stripe16ILb0EEvPKjPjjPKN6stripe5ImageES2_ registers=25 sass=152 OMMA=1 IMMA=0 static_per_OMMA=152.000
+_Z8stripe16ILb1EEvPKjPjjPKN6stripe5ImageES2_ registers=29 sass=176 OMMA=1 IMMA=0 static_per_OMMA=176.000
+_Z10classical5ILi2EEvPKjPjjPKtS1_ registers=19 sass=104 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10classical5ILi1EEvPKjPjjPKtS1_ registers=21 sass=80 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10classical5ILi0EEvPKjPjjPKtS1_ registers=19 sass=96 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10compressedPKjPjjS0_ registers=14 sass=48 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z6lookupPKjPjjPKt registers=14 sass=40 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z4swarPKjPjj registers=12 sass=48 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8pressureP5uint4 registers=10 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_120a functions=9 static_OMMA=2 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+Cuda compilation tools, release 13.0, V13.0.88
+_Z8stripe16ILb0EEvPKjPjjPKN6stripe5ImageES2_ registers=25 sass=152 OMMA=1 IMMA=0 static_per_OMMA=152.000
+_Z8stripe16ILb1EEvPKjPjjPKN6stripe5ImageES2_ registers=29 sass=176 OMMA=1 IMMA=0 static_per_OMMA=176.000
+_Z10classical5ILi2EEvPKjPjjPKtS1_ registers=19 sass=104 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10classical5ILi1EEvPKjPjjPKtS1_ registers=21 sass=80 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10classical5ILi0EEvPKjPjjPKtS1_ registers=19 sass=96 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z10compressedPKjPjjS0_ registers=14 sass=48 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z6lookupPKjPjjPKt registers=14 sass=40 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z4swarPKjPjj registers=12 sass=48 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8pressureP5uint4 registers=10 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_121a functions=9 static_OMMA=2 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+surface_static=PASS

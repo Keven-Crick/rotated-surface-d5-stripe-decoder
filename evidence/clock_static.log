@@ -1,0 +1,22 @@
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+_Z5rinseP5uint4 registers=14 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8classifyPKmPhPKN5seam56RouterEj registers=48 sass=360 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_120a functions=2 static_OMMA=0 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+_Z5rinseP5uint4 registers=14 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8classifyPKmPhPKN5seam56RouterEj registers=48 sass=360 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_121a functions=2 static_OMMA=0 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+surface_static=PASS
+route_new=PASS

@@ -1,0 +1,21 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+low=863098 detector_histories=532932 fourth=36041955 bytes=350480080
+radius=0 n4=1 max4=384 peak=1,0,20,72,384
+radius=1 n4=153 max4=232 peak=0,2,4,45,232
+radius=2 n4=11220 max4=134 peak=0,0,5,19,134
+radius=3 n4=395075 max4=64 peak=0,0,0,12,64
+radius=4 n4=17428260 max4=34 peak=0,0,0,0,26
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+opponent_radius=0 tail_in_millionths_of_fourth=185684736
+opponent_radius=1 tail_in_millionths_of_fourth=185684736
+opponent_radius=2 tail_in_millionths_of_fourth=132561496
+opponent_radius=3 tail_in_millionths_of_fourth=82839058
+opponent_radius=4 tail_in_millionths_of_fourth=44536614
+two_minima=1792 wrong_rule=0
+best=0 unique=1 largest_rival4=0 margin_min=96059556463386 unresolved=0
+best=1 unique=153 largest_rival4=16 margin_min=970238463386 unresolved=0
+best=2 unique=11220 largest_rival4=48 margin_min=8878160942 unresolved=0
+best=3 unique=519766 largest_rival4=26 margin_min=38463386 unresolved=0
+uncontested=PASS
+cylinder_sanitized=PASS

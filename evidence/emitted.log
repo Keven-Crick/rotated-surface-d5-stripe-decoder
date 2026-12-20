@@ -1,0 +1,10 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Packed.inherits' depends on axioms: [propext, Classical.choice, Quot.sound]
+1c883cdd1590c9473397cedc293bb29ac40b37979c0d67f7fdde43bb1304e775  Emitted.lean
+'Emitted.probe_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emitted.ridge_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emitted.shelf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Packed with --fresh
+fresh_Packed=PASS
+replaying Emitted with --fresh
+fresh_Emitted=PASS

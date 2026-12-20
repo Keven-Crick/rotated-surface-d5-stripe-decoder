@@ -1,0 +1,20 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=38252 forced=2124 ambiguous_triples=1316 ties=432 changes=1772
+local_proof keys=1772 M3=18 M4=337 old4_max=24 rival4_max=24 gain_min=1 gain_sum=2208 old4_sum=5408 r_min=91
+fourth_changes=80 fourth_gain=336 forced=2124 contests=108384 strict=107952 ties=432 max_tied_rivals=1 max_strict4=24 r_min=91
+modified=1852 orbits=470 fixed_by_half=14 fixed_by_quarter=0 tie_changes=0
+codes=470 max_bucket=12 policy_bytes=1504 image_bytes=2024
+two_probe=16904 count=1852 selection=0
+checked_pairs=16777216 off=1852 mm=0 corruption_changed=4
+paired_transform=PASS
+paired_transform_sanitizer=PASS
+matching_two_methods=PASS
+rates=PASS
+paired_replay=PASS
+modified=1852 orbits=470 fixed_by_half=14 fixed_by_quarter=0 tie_changes=0
+codes=470 max_bucket=12 policy_bytes=1504 image_bytes=2024
+two_probe=16904 count=1852 selection=0
+checked_pairs=16777216 off=1852 mm=0 corruption_changed=4
+00b3564aee605435c2643e771c3c516772d6659ddcff99a65ba01bbe56db2cac  out/paired-rates.csv
+fead9ff7fda49072d67b61108d1e8c081242f6015344ee3c9efe5e39552c7b97  out/decoder.dat

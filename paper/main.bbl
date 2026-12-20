@@ -1,0 +1,241 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Higgott and Gidney(2023)]{higgott2023sparse}
+Oscar Higgott and Craig Gidney.
+\newblock {Sparse Blossom: correcting a million errors per core second with
+  minimum-weight matching}.
+\newblock arXiv:2303.15933v2, 2023.
+\newblock Quantum 9, 1600 (2025), doi:\nolinkurl{10.22331/q-2025-01-20-1600}.
+
+\bibitem[Fowler(2013)]{fowler2013correlated}
+Austin~G. Fowler.
+\newblock {Optimal complexity correction of correlated errors in the surface
+  code}.
+\newblock arXiv:1310.0863v1, 2013.
+
+\bibitem[Delfosse and Nickerson(2017)]{delfosse2017uf}
+Nicolas Delfosse and Naomi~H. Nickerson.
+\newblock {Almost-linear time decoding algorithm for topological codes}.
+\newblock arXiv:1709.06218v3, 2017.
+\newblock Quantum 5, 595 (2021), doi:\nolinkurl{10.22331/q-2021-12-02-595}.
+
+\bibitem[Huang et~al.(2020)Huang, Newman, and Brown]{huang2020weighted}
+Shilin Huang, Michael Newman, and Kenneth~R. Brown.
+\newblock {Fault-Tolerant Weighted Union-Find Decoding on the Toric Code}.
+\newblock arXiv:2004.04693v1, 2020.
+\newblock Phys. Rev. A 102, 012419 (2020),
+  doi:\nolinkurl{10.1103/PhysRevA.102.012419}.
+
+\bibitem[Das et~al.(2021)Das, Locharla, and Jones]{das2021lilliput}
+Poulami Das, Aditya Locharla, and Cody Jones.
+\newblock {{LILLIPUT}: A Lightweight Low-Latency Lookup-Table Based Decoder for
+  Near-term Quantum Error Correction}.
+\newblock arXiv:2108.06569v1, 2021.
+\newblock ASPLOS 2022, doi:\nolinkurl{10.1145/3503222.3507707}.
+
+\bibitem[Chamberland et~al.(2022)Chamberland, Goncalves, Sivarajah, Peterson,
+  and Grimberg]{chamberland2022local}
+Christopher Chamberland, Luis Goncalves, Prasahnt Sivarajah, Eric Peterson, and
+  Sebastian Grimberg.
+\newblock {Techniques for combining fast local decoders with global decoders
+  under circuit-level noise}.
+\newblock arXiv:2208.01178v2, 2022.
+\newblock Quantum Sci. Technol. 8, 045011 (2023),
+  doi:\nolinkurl{10.1088/2058-9565/ace64d}.
+
+\bibitem[Smith et~al.(2022)Smith, Brown, and Bartlett]{smith2022predecoder}
+Samuel~C. Smith, Benjamin~J. Brown, and Stephen~D. Bartlett.
+\newblock {A local pre-decoder to reduce the bandwidth and latency of quantum
+  error correction}.
+\newblock arXiv:2208.04660v2, 2022.
+\newblock Phys. Rev. Applied 19, 034050 (2023),
+  doi:\nolinkurl{10.1103/PhysRevApplied.19.034050}.
+
+\bibitem[Ziad et~al.(2024)Ziad, Zalawadiya, Topal, Camps, Geh{\'e}r, Stafford,
+  and Turner]{ziad2024lcd}
+Abbas~B. Ziad, Ankit Zalawadiya, Canberk Topal, Joan Camps, Gy{\"o}rgy~P.
+  Geh{\'e}r, Matthew~P. Stafford, and Mark~L. Turner.
+\newblock {Local Clustering Decoder as a fast and adaptive hardware decoder for
+  the surface code}.
+\newblock arXiv:2411.10343v2, 2024.
+\newblock Nat. Commun. 16, 11048 (2025),
+  doi:\nolinkurl{10.1038/s41467-025-66773-x}.
+
+\bibitem[Bausch et~al.(2023)Bausch, Senior, Heras, Edlich, Davies, Newman,
+  Jones, Satzinger, Niu, Blackwell, Holland, Kafri, Atalaya, Gidney, Hassabis,
+  Boixo, Neven, and Kohli]{bausch2023alphaqubit}
+Johannes Bausch, Andrew~W. Senior, Francisco J.~H. Heras, Thomas Edlich, Alex
+  Davies, Michael Newman, Cody Jones, Kevin Satzinger, Murphy~Yuezhen Niu, Sam
+  Blackwell, George Holland, Dvir Kafri, Juan Atalaya, Craig Gidney, Demis
+  Hassabis, Sergio Boixo, Hartmut Neven, and Pushmeet Kohli.
+\newblock {Learning to Decode the Surface Code with a Recurrent,
+  Transformer-Based Neural Network}.
+\newblock arXiv:2310.05900v1, 2023.
+\newblock Published as \emph{Learning high-accuracy error decoding for quantum
+  processors}, Nature 635, 834--840 (2024),
+  doi:\nolinkurl{10.1038/s41586-024-08148-8}.
+
+\bibitem[Acharya et~al.(2024)Acharya, Aghababaie-Beni, Aleiner,
+  et~al.]{acharya2024below}
+Rajeev Acharya, Laleh Aghababaie-Beni, Igor Aleiner, et~al.
+\newblock {Quantum error correction below the surface code threshold}.
+\newblock arXiv:2408.13687v1, 2024.
+\newblock Google Quantum AI and collaborators. Nature 638, 920--926 (2025),
+  doi:\nolinkurl{10.1038/s41586-024-08449-y}.
+
+\bibitem[Varbanov et~al.(2023)Varbanov, Serra-Peralta, Byfield, and
+  Terhal]{varbanov2023neural}
+Boris~M. Varbanov, Marc Serra-Peralta, David Byfield, and Barbara~M. Terhal.
+\newblock {Neural network decoder for near-term surface-code experiments}.
+\newblock arXiv:2307.03280v2, 2023.
+\newblock doi:\nolinkurl{10.1103/PhysRevResearch.7.013029}.
+
+\bibitem[Lange et~al.(2026)Lange, Fjelds{\aa}, Johansson, and
+  Granath]{lange2026modular}
+Moritz Lange, Ole Fjelds{\aa}, Gustaf~Jonasson Johansson, and Mats Granath.
+\newblock {Modular Neural Decoder for Surface Code Memory and Logic on
+  Superconducting Processors}.
+\newblock arXiv:2610.03869v1, 2026.
+
+\bibitem[Ehatamm et~al.(2026)Ehatamm, Lee, Wu, and Tao]{ehatamm2026leanqec}
+Mattias Ehatamm, Yi~Lee, Xiaodi Wu, and Runzhou Tao.
+\newblock {End-to-End Formalization of Quantum Error Correction}.
+\newblock arXiv:2605.16523v1, 2026.
+
+\bibitem[Jain et~al.(2026)Jain, Raveendran, and Albarghouthi]{jain2026qeclean}
+Stavan Jain, Nithin Raveendran, and Aws Albarghouthi.
+\newblock {Specifying \& Verifying Quantum Error-Correcting Codes}.
+\newblock arXiv:2611.21236v1, 2026.
+
+\bibitem[Delfosse and Tillich(2014)]{delfosse2014xz}
+Nicolas Delfosse and Jean-Pierre Tillich.
+\newblock {A decoding algorithm for {CSS} codes using the {X/Z} correlations}.
+\newblock arXiv:1401.6975v1, 2014.
+\newblock ISIT 2014, doi:\nolinkurl{10.1109/ISIT.2014.6874997}.
+
+\bibitem[Bravyi et~al.(2014)Bravyi, Suchara, and Vargo]{bravyi2014ml}
+Sergey Bravyi, Martin Suchara, and Alexander Vargo.
+\newblock {Efficient Algorithms for Maximum Likelihood Decoding in the Surface
+  Code}.
+\newblock arXiv:1405.4883v1, 2014.
+\newblock Phys. Rev. A 90, 032326 (2014),
+  doi:\nolinkurl{10.1103/PhysRevA.90.032326}.
+
+\bibitem[Sayedsalehi et~al.(2026)Sayedsalehi, Bagherzadeh, Shcherbakov, and
+  Gaudiot]{sayedsalehi2026mamba}
+Samira Sayedsalehi, Nader Bagherzadeh, Maxim Shcherbakov, and Jean-Luc Gaudiot.
+\newblock {Sparse Mamba Decoder for Quantum Error Correction: Efficient
+  Defect-Centric Processing of Surface Code Syndromes}.
+\newblock arXiv:2605.17156v2, 2026.
+
+\bibitem[Gao et~al.(2026)Gao, Xu, Han, Wen, Qian, Lv, Zhang, Hu, and
+  Long]{gao2026quantispect}
+Pan Gao, Xu-Sheng Xu, Ji-Ze Han, Jing-Wei Wen, Ling Qian, Xudong Lv, Run-Qing
+  Zhang, Xiao-Xiao Hu, and Gui-Lu Long.
+\newblock {{QuantiSpect}: A Structure-Aware Lightweight {3D} {CNN} Pre-Decoder
+  for Scalable Surface Code Quantum Error Correction}.
+\newblock arXiv:2607.18204v2, 2026.
+
+\bibitem[Chey et~al.(2026)Chey, Guglielmo, Kurtz, Li, and Perdue]{chey2026fpga}
+Karrie Kah~Yee Chey, Giuseppe~Di Guglielmo, Vince Kurtz, Andy C.~Y. Li, and
+  Gabriel~N. Perdue.
+\newblock {Hardware-Efficient Recurrent Neural Decoders for Surface Codes:
+  Toward Real-Time {FPGA} Deployment}.
+\newblock arXiv:2612.17631v1, 2026.
+
+\bibitem[Rahman and Arafat(2026)]{rahman2026certified}
+Kazi~Mahathir Rahman and Kazi~Yeasir Arafat.
+\newblock {Certified Training Removes Low-Weight Failures of Neural Quantum
+  Error Correction Decoders}.
+\newblock arXiv:2612.11630v1, 2026.
+
+\bibitem[Malarchick(2026)]{malarchick2026window}
+Rylan Malarchick.
+\newblock {The verifier side of speculative window decoding: a predictability
+  bracket, a machine-checked blast-radius bound, and a decoder-agnostic recover
+  loop}.
+\newblock arXiv:2607.13062v2, 2026.
+
+\bibitem[Criger and Ashraf(2017)]{criger2017multipath}
+Ben Criger and Imran Ashraf.
+\newblock {Multi-path Summation for Decoding {2D} Topological Codes}.
+\newblock arXiv:1709.02154v6, 2017.
+\newblock Quantum 2, 102 (2018), doi:\nolinkurl{10.22331/q-2018-10-19-102}.
+
+\bibitem[Higgott et~al.(2022)Higgott, Bohdanowicz, Kubica, Flammia, and
+  Campbell]{higgott2022belief}
+Oscar Higgott, Thomas~C. Bohdanowicz, Aleksander Kubica, Steven~T. Flammia, and
+  Earl~T. Campbell.
+\newblock {Improved decoding of circuit noise and fragile boundaries of
+  tailored surface codes}.
+\newblock arXiv:2203.04948v5, 2022.
+\newblock Phys. Rev. X 13, 031007 (2023),
+  doi:\nolinkurl{10.1103/PhysRevX.13.031007}.
+
+\bibitem[Nguyen(2026)]{nguyen2026representation}
+Ba~Thien Nguyen.
+\newblock {Representation Sensitivity in Rotated Surface-Code Decoding under
+  Correlated {Pauli} Noise}.
+\newblock Zenodo, 2026.
+\newblock doi:\nolinkurl{10.5281/zenodo.23588575}.
+
+\bibitem[Zhuang and Chen(2026)]{zhuang2026degeneracy}
+Jiapei Zhuang and Yaocheng Chen.
+\newblock {Complete Local Degeneracy Aggregation for Surface-Code Decoding via
+  Constraint-Preserving Simulated Bifurcation}.
+\newblock arXiv:2612.26041v1, 2026.
+
+\bibitem[Stace and Barrett(2009)]{stace2009loss}
+T.~M. Stace and S.~D. Barrett.
+\newblock {Error Correction and Degeneracy in Surface Codes Suffering Loss}.
+\newblock arXiv:0912.1159v1, 2009.
+\newblock Phys. Rev. A 81, 022317 (2010),
+  doi:\nolinkurl{10.1103/PhysRevA.81.022317}.
+
+\bibitem[Karil et~al.(2026)Karil, {Selvagangai C.}, Shingala, and
+  Venkatachalam]{karil2026wuf}
+Heramb~Kumar Karil, {Selvagangai C.}, Foram~P. Shingala, and Natarajan
+  Venkatachalam.
+\newblock {Improving Weighted Union-Find Decoding Toward {MWPM} for Near-Term
+  Surface-Code Quantum Computing}.
+\newblock arXiv:2612.11609v1, 2026.
+
+\bibitem[Liyanage et~al.(2023)Liyanage, Wu, Deters, and
+  Zhong]{liyanage2023helios}
+Namitha Liyanage, Yue Wu, Alexander Deters, and Lin Zhong.
+\newblock {Scalable Quantum Error Correction for Surface Codes using {FPGA}}.
+\newblock arXiv:2301.08419v2, 2023.
+
+\bibitem[Yoshida et~al.(2026)Yoshida, Lake, and
+  Yamasaki]{yoshida2026ufthreshold}
+Satoshi Yoshida, Ethan Lake, and Hayata Yamasaki.
+\newblock {Proof of a finite threshold for the union-find decoder}.
+\newblock arXiv:2602.20238v2, 2026.
+
+\bibitem[Kasamura et~al.(2026)Kasamura, Itoh, Tsuboi, Irie, and
+  Kadomoto]{kasamura2026amatlas}
+Takuya Kasamura, Leo Itoh, Seita Tsuboi, Hidetsugu Irie, and Junichiro
+  Kadomoto.
+\newblock {Amatlas: A {2D} Array Architecture for Union-Find Decoding Without
+  Global Coordination}.
+\newblock arXiv:2611.33665v1, 2026.
+
+\bibitem[Napp and Preskill(2012)]{napp2012baconshor}
+John Napp and John Preskill.
+\newblock {Optimal {Bacon-Shor} codes}.
+\newblock arXiv:1209.0794v1, 2012.
+\newblock Quant. Inf. Comput. 13, 490--510 (2013).
+
+\bibitem[Tansuwannont et~al.(2022)Tansuwannont, Pato, and
+  Brown]{tansuwannont2022adaptive}
+Theerapat Tansuwannont, Balint Pato, and Kenneth~R. Brown.
+\newblock {Adaptive syndrome measurements for {Shor}-style error correction}.
+\newblock arXiv:2208.05601v4, 2022.
+\newblock Quantum 7, 1075 (2023), doi:\nolinkurl{10.22331/q-2023-08-08-1075}.
+
+\end{thebibliography}

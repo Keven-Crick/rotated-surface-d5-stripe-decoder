@@ -1,0 +1,264 @@
+{
+  "cohort": "same streams as five.json",
+  "component_exact": [
+    {
+      "weight": 0,
+      "n": 1,
+      "unit_fail": 0,
+      "compact_fail": 0,
+      "routed_fail": 0,
+      "resolved_fail": 0,
+      "fallback": 0,
+      "decision_changes": 0,
+      "resolved_changes": 0,
+      "outside_shell": 0
+    },
+    {
+      "weight": 1,
+      "n": 173,
+      "unit_fail": 0,
+      "compact_fail": 0,
+      "routed_fail": 0,
+      "resolved_fail": 0,
+      "fallback": 0,
+      "decision_changes": 0,
+      "resolved_changes": 0,
+      "outside_shell": 0
+    },
+    {
+      "weight": 2,
+      "n": 14878,
+      "unit_fail": 0,
+      "compact_fail": 0,
+      "routed_fail": 0,
+      "resolved_fail": 0,
+      "fallback": 158,
+      "decision_changes": 0,
+      "resolved_changes": 0,
+      "outside_shell": 0
+    },
+    {
+      "weight": 3,
+      "n": 848046,
+      "unit_fail": 6224,
+      "compact_fail": 5092,
+      "routed_fail": 5092,
+      "resolved_fail": 5092,
+      "fallback": 66648,
+      "decision_changes": 4884,
+      "resolved_changes": 5412,
+      "outside_shell": 0
+    }
+  ],
+  "paired": [
+    {
+      "p": 0.0001,
+      "n": 1000000,
+      "x": {
+        "unit_fail": 0,
+        "compact_fail": 0,
+        "routed_fail": 0,
+        "resolved_fail": 0,
+        "fallback": 2,
+        "decision_changes": 0,
+        "resolved_changes": 0,
+        "outside_shell": 0
+      },
+      "z": {
+        "unit_fail": 0,
+        "compact_fail": 0,
+        "routed_fail": 0,
+        "resolved_fail": 0,
+        "fallback": 3,
+        "decision_changes": 0,
+        "resolved_changes": 0,
+        "outside_shell": 0
+      },
+      "pair": {
+        "unit_fail": 0,
+        "compact_fail": 0,
+        "routed_fail": 0,
+        "resolved_fail": 0,
+        "fallback": 5,
+        "decision_changes": 0,
+        "resolved_changes": 0,
+        "outside_shell": 0
+      },
+      "rescued_introduced": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "paired_routed_wilson": [
+        0,
+        3.841444063944941e-06
+      ]
+    },
+    {
+      "p": 0.001,
+      "n": 1000000,
+      "x": {
+        "unit_fail": 8,
+        "compact_fail": 6,
+        "routed_fail": 3,
+        "resolved_fail": 3,
+        "fallback": 210,
+        "decision_changes": 7,
+        "resolved_changes": 7,
+        "outside_shell": 34
+      },
+      "z": {
+        "unit_fail": 9,
+        "compact_fail": 10,
+        "routed_fail": 7,
+        "resolved_fail": 5,
+        "fallback": 223,
+        "decision_changes": 6,
+        "resolved_changes": 8,
+        "outside_shell": 34
+      },
+      "pair": {
+        "unit_fail": 17,
+        "compact_fail": 16,
+        "routed_fail": 10,
+        "resolved_fail": 8,
+        "fallback": 433,
+        "decision_changes": 13,
+        "resolved_changes": 15,
+        "outside_shell": 68
+      },
+      "rescued_introduced": [
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          12,
+          3
+        ]
+      ],
+      "paired_routed_wilson": [
+        5.431994839843525e-06,
+        1.840937239522014e-05
+      ]
+    },
+    {
+      "p": 0.003,
+      "n": 1000000,
+      "x": {
+        "unit_fail": 168,
+        "compact_fail": 362,
+        "routed_fail": 138,
+        "resolved_fail": 132,
+        "fallback": 3706,
+        "decision_changes": 92,
+        "resolved_changes": 100,
+        "outside_shell": 1850
+      },
+      "z": {
+        "unit_fail": 190,
+        "compact_fail": 386,
+        "routed_fail": 149,
+        "resolved_fail": 150,
+        "fallback": 3753,
+        "decision_changes": 81,
+        "resolved_changes": 90,
+        "outside_shell": 1851
+      },
+      "pair": {
+        "unit_fail": 358,
+        "compact_fail": 748,
+        "routed_fail": 287,
+        "resolved_fail": 282,
+        "fallback": 7450,
+        "decision_changes": 173,
+        "resolved_changes": 190,
+        "outside_shell": 3698
+      },
+      "rescued_introduced": [
+        [
+          159,
+          549
+        ],
+        [
+          122,
+          51
+        ],
+        [
+          133,
+          57
+        ]
+      ],
+      "paired_routed_wilson": [
+        0.0002556651015044085,
+        0.00032217413757064373
+      ]
+    },
+    {
+      "p": 0.01,
+      "n": 1000000,
+      "x": {
+        "unit_fail": 5263,
+        "compact_fail": 16218,
+        "routed_fail": 5086,
+        "resolved_fail": 5080,
+        "fallback": 105863,
+        "decision_changes": 921,
+        "resolved_changes": 1035,
+        "outside_shell": 90578
+      },
+      "z": {
+        "unit_fail": 5387,
+        "compact_fail": 16282,
+        "routed_fail": 5151,
+        "resolved_fail": 5166,
+        "fallback": 105894,
+        "decision_changes": 902,
+        "resolved_changes": 1015,
+        "outside_shell": 90579
+      },
+      "pair": {
+        "unit_fail": 10625,
+        "compact_fail": 32226,
+        "routed_fail": 10213,
+        "resolved_fail": 10222,
+        "fallback": 200453,
+        "decision_changes": 1821,
+        "resolved_changes": 2048,
+        "outside_shell": 172828
+      },
+      "rescued_introduced": [
+        [
+          3994,
+          25595
+        ],
+        [
+          1112,
+          700
+        ],
+        [
+          1220,
+          817
+        ]
+      ],
+      "paired_routed_wilson": [
+        0.010017814178561795,
+        0.0104119488001657
+      ]
+    }
+  ],
+  "clock_masks": 12
+}

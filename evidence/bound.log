@@ -1,0 +1,4 @@
+'Gain.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bound with --fresh
+bound=PASS

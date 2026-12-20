@@ -1,0 +1,6 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Envelope.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Envelope with --fresh
+fresh_Envelope=PASS

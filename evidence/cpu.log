@@ -1,0 +1,41 @@
+0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+rotated d=5 sites=25 rankX=12 rankZ=12 commutators=144 generator_products=4096
+compiled_rows=16 opcodes_E2M1=512 bytes_scales=8 peak=292 syndrome_pairs=16777216 errors=0
+control=weight_byte changed_first_lane=2048
+control=scale_byte changed_first_lane=3840
+control=swap_rows changed_first_lane=2048
+Pauli_weight=0 tested=1 logical_failures=0
+Pauli_weight=1 tested=75 logical_failures=0
+Pauli_weight=2 tested=2700 logical_failures=0
+Pauli_weight=3 tested=62100 logical_failures=19400
+X[0,1,2] leaves X[0..4]: zero syndrome but logical. stripe_cpu=PASS
+sanitizer=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+joint_decisions_differ=10441927 of=16777216
+policy=stripe binary_weight=0 fail=0
+policy=stripe binary_weight=1 fail=0
+policy=stripe binary_weight=2 fail=0
+policy=stripe binary_weight=3 fail=1250
+policy=stripe binary_weight=4 fail=3125
+policy=stripe binary_weight=5 fail=35625
+policy=stripe binary_weight=6 fail=56250
+policy=stripe binary_weight=7 fail=334500
+policy=stripe binary_weight=8 fail=343125
+policy=min binary_weight=0 fail=0
+policy=min binary_weight=1 fail=0
+policy=min binary_weight=2 fail=0
+policy=min binary_weight=3 fail=292
+policy=min binary_weight=4 fail=4333
+policy=min binary_weight=5 fail=25814
+policy=min binary_weight=6 fail=88170
+policy=min binary_weight=7 fail=254740
+policy=min binary_weight=8 fail=539644
+policy=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+faults=0 patterns=1 end_only=0 quiet=0 rescued=0 introduced=0
+faults=1 patterns=471 end_only=0 quiet=0 rescued=0 introduced=0
+faults=2 patterns=110310 end_only=0 quiet=0 rescued=0 introduced=0
+faults=3 patterns=17128130 end_only=2425000 quiet=1843000 rescued=582000 introduced=0
+separated_four=PASS five_cpu=PASS
+quiet=PASS

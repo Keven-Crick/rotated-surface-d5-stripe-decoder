@@ -1,0 +1,151 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Stripe.compile_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.correct_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stripe with --fresh
+fresh_Stripe=PASS
+'Quiet.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.strict' depends on axioms: [propext, Classical.choice]
+replaying Quiet with --fresh
+fresh_Quiet=PASS
+'Odds.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Odds with --fresh
+fresh_Odds=PASS
+'Switch.bracket' does not depend on any axioms
+'Switch.safe_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch.witness_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Switch with --fresh
+fresh_Switch=PASS
+'Gain.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gain.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bound with --fresh
+fresh_Bound=PASS
+'Radius.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radius.settleThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radius.settleTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Radius with --fresh
+'Bridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.strict_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bridge with --fresh
+'Storage.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Storage with --fresh
+'Stripe.exact_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Writeback with --fresh
+'ExactTree.bands' depends on axioms: [propext]
+'ExactTree.every_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactTree.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ExactTree with --fresh
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+rotated d=5 sites=25 rankX=12 rankZ=12 commutators=144 generator_products=4096
+compiled_rows=16 opcodes_E2M1=512 bytes_scales=8 peak=292 syndrome_pairs=16777216 errors=0
+control=weight_byte changed_first_lane=2048
+control=scale_byte changed_first_lane=3840
+control=swap_rows changed_first_lane=2048
+Pauli_weight=0 tested=1 logical_failures=0
+Pauli_weight=1 tested=75 logical_failures=0
+Pauli_weight=2 tested=2700 logical_failures=0
+Pauli_weight=3 tested=62100 logical_failures=19400
+X[0,1,2] leaves X[0..4]: zero syndrome but logical. stripe_cpu=PASS
+sanitizer=PASS
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+joint_decisions_differ=10441927 of=16777216
+policy=stripe binary_weight=0 fail=0
+policy=stripe binary_weight=1 fail=0
+policy=stripe binary_weight=2 fail=0
+policy=stripe binary_weight=3 fail=1250
+policy=stripe binary_weight=4 fail=3125
+policy=stripe binary_weight=5 fail=35625
+policy=stripe binary_weight=6 fail=56250
+policy=stripe binary_weight=7 fail=334500
+policy=stripe binary_weight=8 fail=343125
+policy=min binary_weight=0 fail=0
+policy=min binary_weight=1 fail=0
+policy=min binary_weight=2 fail=0
+policy=min binary_weight=3 fail=292
+policy=min binary_weight=4 fail=4333
+policy=min binary_weight=5 fail=25814
+policy=min binary_weight=6 fail=88170
+policy=min binary_weight=7 fail=254740
+policy=min binary_weight=8 fail=539644
+policy_sanitizer=PASS
+faults=0 patterns=1 end_only=0 quiet=0 rescued=0 introduced=0
+faults=1 patterns=471 end_only=0 quiet=0 rescued=0 introduced=0
+faults=2 patterns=110310 end_only=0 quiet=0 rescued=0 introduced=0
+faults=3 patterns=17128130 end_only=2425000 quiet=1843000 rescued=582000 introduced=0
+separated_four=PASS five_cpu=PASS
+five_sanitizer=PASS
+class_sizes=4096 states=4096 distinct_oriented_polynomials=645 inverse_odds_cubic=43
+failures_by_binary_weight [0, 0, 0, 292, 4333, 25814, 88170, 254740, 539644, 1042924, 1591492, 2240902, 2549751, 2650549, 2216498, 1677268, 1000051, 541931, 225960, 88930, 27316, 8317, 2008, 300, 25, 1]
+cubic_safe_at_inverse_odds_36=4088/4096 exceptional_polynomials=1
+safe_p_upper=10000000000000000/378755923519537821 p=0.026402227342285137906721417
+strict_failure_at=10000000000000000/378755923519537820 p=0.026402227342285137976429178
+strict_failure_polynomials=1 syndromes=8
+witness_descending [1, -40, 122, -265, 567, -842, 1012, -1247, 1247, -1012, 842, -567, 265, -122, 40, -1, 0, 0, 0, 0, 0] syndrome_and_minimum_bit [(1273, 0), (1277, 0), (2546, 1), (2551, 1), (3058, 0), (3063, 0), (3833, 0), (3837, 0)]
+shifted_integer_coefficients=PASS
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 3 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 156849 forced_histories 3619
+failure_counts {'minimum': 2692, 'endpoint': 7884, 'guarded': 3212, 'introduced': 544, 'rescued': 5736, 'forced': 876} optimum_breakdown {'other': 876, 'neighbor_mixed': 1816, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 4 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 410040 forced_histories 6952
+failure_counts {'minimum': 3892, 'endpoint': 18688, 'guarded': 4672, 'introduced': 816, 'rescued': 15612, 'forced': 1168} optimum_breakdown {'other': 1168, 'neighbor_mixed': 2724, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 5 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 848046 forced_histories 11374
+failure_counts {'minimum': 5092, 'endpoint': 36500, 'guarded': 6132, 'introduced': 1088, 'rescued': 32496, 'forced': 1460} optimum_breakdown {'other': 1460, 'neighbor_mixed': 3632, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+rounds=3 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=1 patterns=99 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=2 patterns=4851 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=3 patterns=156849 end=7884 frontier=2692 safe=3212 rescued=5736 introduced=544
+rounds=4 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=1 patterns=136 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=2 patterns=9180 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=3 patterns=410040 end=18688 frontier=3892 safe=4672 rescued=15612 introduced=816
+rounds=5 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=1 patterns=173 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=2 patterns=14878 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=3 patterns=848046 end=36500 frontier=5092 safe=6132 rescued=32496 introduced=1088
+temporal_frame=PASS
+pair_sanitizer=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ae3e1e483db53abd1bcd0db58101636285c322cdc12b43ae65f35a5f1074f7ca  /tmp/tmp.ZuIh3jUNdy/bank.csv
+likelihood_sanitizer=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+posterior_cells=1792 temporal_words=12 resident_bytes=6144
+weight=0 cases=1 errors=0 pending=0 clock_vs_t1=0
+weight=1 cases=173 errors=0 pending=0 clock_vs_t1=0
+weight=2 cases=14878 errors=0 pending=158 clock_vs_t1=0
+weight=3 cases=848046 errors=5092 pending=66648 clock_vs_t1=400
+clock=PASS
+clock_sanitizer=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+low=863098 detector_histories=532932 fourth=36041955 bytes=350480080
+radius=0 n4=1 max4=384 peak=1,0,20,72,384
+radius=1 n4=153 max4=232 peak=0,2,4,45,232
+radius=2 n4=11220 max4=134 peak=0,0,5,19,134
+radius=3 n4=395075 max4=64 peak=0,0,0,12,64
+radius=4 n4=17428260 max4=34 peak=0,0,0,0,26
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+opponent_radius=0 tail_in_millionths_of_fourth=185684736
+opponent_radius=1 tail_in_millionths_of_fourth=185684736
+opponent_radius=2 tail_in_millionths_of_fourth=132561496
+opponent_radius=3 tail_in_millionths_of_fourth=82839058
+opponent_radius=4 tail_in_millionths_of_fourth=44536614
+two_minima=1792 wrong_rule=0
+best=0 unique=1 largest_rival4=0 margin_min=96059556463386 unresolved=0
+best=1 unique=153 largest_rival4=16 margin_min=970238463386 unresolved=0
+best=2 unique=11220 largest_rival4=48 margin_min=8878160942 unresolved=0
+best=3 unique=519766 largest_rival4=26 margin_min=38463386 unresolved=0
+uncontested=PASS
+cylinder_sanitizer=PASS
+proof_and_host_exit=0

@@ -1,0 +1,86 @@
+{
+  "description": "Dual-ISA replay of ./run.sh certify: 19 shipped Lean 4.37.0 modules plus generated Emitted.lean under leanchecker --fresh, offline image regeneration with ASan/UBSan cross-checks, 1504/1504 selector bytes compared.",
+  "date": "2026-12-20",
+  "mode": "./run.sh certify",
+  "lean_version": "4.37.0",
+  "modules": [
+    "Stripe",
+    "Quiet",
+    "Odds",
+    "Switch",
+    "Bound",
+    "Radius",
+    "Bridge",
+    "Storage",
+    "Writeback",
+    "ExactTree",
+    "Paired",
+    "Envelope",
+    "Tiers",
+    "Hybrid",
+    "ExportHybrid",
+    "Packed",
+    "Regret",
+    "Compare",
+    "Third",
+    "Emitted"
+  ],
+  "verdict": "PASS",
+  "exit_code": 0,
+  "axioms_reported": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "nonstandard_axioms": [],
+  "forbidden_tokens_in_code": [],
+  "runs": [
+    {
+      "isa": "x86_64",
+      "status": "COMPLETE",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "digests": {
+        "Emitted.lean": "1c883cdd1590c9473397cedc293bb29ac40b37979c0d67f7fdde43bb1304e775",
+        "decoder.dat": "fead9ff7fda49072d67b61108d1e8c081242f6015344ee3c9efe5e39552c7b97",
+        "ridge.dat": "0954ca19feba7a3175ebb1cf5bad0b41366793d6433e43bdd3d6c9e5b8e26aa1",
+        "shelf.dat": "a226791826e320c32d07beeef69af655f53849bef6c027b5f0734afe00864a53"
+      }
+    },
+    {
+      "isa": "aarch64",
+      "status": "COMPLETE",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "digests": {
+        "Emitted.lean": "1c883cdd1590c9473397cedc293bb29ac40b37979c0d67f7fdde43bb1304e775",
+        "decoder.dat": "fead9ff7fda49072d67b61108d1e8c081242f6015344ee3c9efe5e39552c7b97",
+        "ridge.dat": "0954ca19feba7a3175ebb1cf5bad0b41366793d6433e43bdd3d6c9e5b8e26aa1",
+        "shelf.dat": "a226791826e320c32d07beeef69af655f53849bef6c027b5f0734afe00864a53"
+      }
+    }
+  ],
+  "digests_identical_across_isa": true,
+  "cpu_paired_replay": {
+    "isas": [
+      "x86_64",
+      "aarch64"
+    ],
+    "bank.csv": "ae3e1e483db53abd1bcd0db58101636285c322cdc12b43ae65f35a5f1074f7ca",
+    "identical_across_isa": true
+  },
+  "x86_64_certify_tail": [
+    "rate 10 best_ub_excess_ppm 31.517684993690192",
+    "rate 100 best_ub_excess_ppm 2756.9865210821545",
+    "frozen_vs_replanned [(470, 9.893751586521916e-05), (16092, 8.984359746407756e-05), (49273, 8.966920021027255e-05)]",
+    "cross_envelope=PASS",
+    "envelope_replay=PASS",
+    "selector_parity=1504/1504",
+    "1c883cdd1590c9473397cedc293bb29ac40b37979c0d67f7fdde43bb1304e775  Emitted.lean",
+    "'Emitted.probe_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Emitted.ridge_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Emitted.shelf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "replaying Emitted with --fresh",
+    "fresh_Emitted=PASS"
+  ]
+}

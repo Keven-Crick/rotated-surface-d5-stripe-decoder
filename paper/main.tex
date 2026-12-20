@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{1.5pt}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,pdftitle={Exact Selectors for the Distance-5 Rotated Surface Code},pdfauthor={Keven Crick}]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{scope}{Scope}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ppm}{\,\mathrm{ppm}}
+
+\title{Exact Selectors for the Distance-5 Rotated Surface Code:\\
+Line-Parity Recovery, Certified Correlated Lookup,\\
+and a Dual-ISA Lean~4 Replay}
+\author{Keven Crick\\
+\small Independent Researcher \quad \texttt{kevencrick@icloud.com} \quad ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205}}
+\date{2026-12-20 \quad Version 1.0.0 $\cdot$ DOI: \nolinkurl{10.5281/zenodo.25457922}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study decoding of one fixed object, the 25-qubit rotated surface-code patch of distance $d=5$, with the goal of
+measuring exactly how much logical error a small resident lookup structure leaves on the table. A constructive
+line-parity rule (\emph{Stripe}) recovers every Pauli error of weight at most two, including $Y$, and is
+formalized in Lean~4; its lowering to one block-scaled FP4 tensor instruction per 16 complete two-sector shots uses
+520 resident bytes and is exhaustively checked on all $2^{24}$ syndrome pairs on two GPU architectures. Because the
+prefix construction fixes everything except two logical bits, the remaining problem is a selector. Under
+single-site depolarizing noise with an ideal readout, a 1{,}504-byte joint selector reduces logical failure at
+$p=1\%$ by $39.86\%$ relative to independent unit-weight matching, and a 32{,}024-byte selector (\emph{Ridge})
+reaches $89.84\ppm$ against $89.42\ppm$ for the unrestricted syndrome-only optimum ($0.471\%$ excess) and
+$129.65\ppm$ for correlated PyMatching~2.4.0. The optimum is computed exactly via three $2^{24}$-point Walsh
+transforms with an absolute error radius below $10^{-21}$. Integer polynomial certificates establish a strict
+ordering of the frozen policies for all $0<p<3/4$, the exact location of the earliest MAP decision reversal of the
+sector policy, and a sharp weight-three screen (\lean{Third.radius}, \lean{Third.sharp}) valid on $0<p\le 0.01$:
+any deterministic decoder that misses at least 3{,}027 of the 62{,}100 weight-three faults has higher failure than
+Ridge at every such rate. A five-round phenomenological extension with a perfect final boundary adds a certified
+classical routing layer. All 19 pure-\lean{Init} Lean~4.37.0 modules and the generated selector module replay under
+\texttt{leanchecker --fresh} with bit-identical outputs on \texttt{x86\_64} and \texttt{aarch64}. Circuit-level
+gate noise is out of scope, the tensor path loses on speed to scalar code, and priority is unassessed.
+\end{abstract}
+
+\section{Introduction}
+
+Small surface-code patches are decoded today by minimum-weight perfect matching (MWPM)
+\citep{higgott2023sparse,fowler2013correlated}, union-find \citep{delfosse2017uf,huang2020weighted}, lookup
+tables \citep{das2021lilliput}, local pre-decoders \citep{chamberland2022local,smith2022predecoder,ziad2024lcd}
+and neural networks \citep{bausch2023alphaqubit,acharya2024below,varbanov2023neural,lange2026modular}. Each family
+trades generality, latency and accuracy differently. For a \emph{fixed} small patch, however, a sharper question
+is available: what is the best logical error any syndrome-only decision can achieve, and how much resident memory is
+needed to get within a stated distance of it? Answering this requires exact arithmetic over the entire syndrome
+space rather than sampling, together with certificates that the shipped bytes implement the analysed rule.
+
+This paper gives such an accounting for the distance-5 rotated patch with 25 data qubits and 24 checks. All
+quantitative claims are exact finite computations or integer polynomial certificates under explicitly stated
+phenomenological noise models; none is a Monte Carlo estimate, except where a 1M-shot sample is labelled as such.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A constructive prefix-and-majority recovery (\emph{Stripe}) for both sectors with a Lean proof that every
+error of Pauli weight $\le 2$ leaves a residual in the stabilizer group, and a machine-checked witness that
+weight three fails (Section~\ref{sec:stripe}).
+\item A 520-byte block-scaled FP4 tensor stencil for 16 two-component shots, with a Lean proof that any binary
+reduction tree of the certified products rounds exactly in binary32 (Section~\ref{sec:stripe}).
+\item A 512-byte sector policy equal to unit MWPM, with the exact rational bracket of its earliest MAP decision
+reversal under independent flips (Section~\ref{sec:policy}).
+\item Joint selectors Paired (1{,}504\,B), Ridge (31{,}504\,B) and Shelf (100{,}856\,B) compared against an exact
+unrestricted optimum, with an all-rate ordering certificate (Section~\ref{sec:joint}).
+\item A comparison with correlated PyMatching~2.4.0 and a sharp, rate-uniform weight-three screen on
+$0<p\le 0.01$ (Section~\ref{sec:corr}).
+\item A five-round phenomenological extension with a perfect final boundary, a 6{,}144-byte certified classical
+router and a 180-byte metric continuation (Section~\ref{sec:five}).
+\item Exhaustive device parity on two GPU architectures and a negative matched timing result for the tensor path
+(Section~\ref{sec:device}); a dual-ISA Lean replay (Section~\ref{sec:lean}).
+\end{enumerate}
+
+\paragraph{Contribution category.}
+Table~\ref{tab:badge} states the category of each part. Priority is unassessed.
+
+\begin{table}[ht]
+\centering\small
+\caption{Contribution category. No Original Discovery is asserted.}\label{tab:badge}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
+\toprule
+Category & Content\\
+\midrule
+Original Discovery & None claimed.\\
+Formalization & Decoder-specific Lean~4 certificates for this patch. Not claimed as a category priority; general
+Lean~4 QEC libraries exist \citep{ehatamm2026leanqec,jain2026qeclean}.\\
+Rediscovery + Extension & Line-parity recovery, compact joint selectors, exact Walsh spectra and the
+sharp screens, building on lookup, correlated and ML decoding \citep{das2021lilliput,delfosse2014xz,bravyi2014ml}.\\
+Independent Verification & Matched comparisons against PyMatching~2.4.0 (unit and correlated) and a C++ union-find
+implementation; a negative measurement of FP4 tensor arithmetic against scalar code.\\
+Compounding leverage & The exact-optimum machinery and the weight-three screen apply to any decoder evaluated on
+this patch and channel, including future learned decoders.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Geometry.}
+Data site $(i,j)$, $0\le i,j<5$, has index $i+5j$. A 12-bit component syndrome has bits $s[g,k]$ at position $4g+k$
+with $0\le g<3$, $0\le k<4$. Check $(g,k)$ spans lines $k$ and $k+1$ and a transverse group: for even $k$ the groups
+are $\{0,1\},\{2,3\},\{4\}$, for odd $k$ they are $\{0\},\{1,2\},\{3,4\}$. Boundary checks have weight two. The
+opposite sector is obtained by the quarter turn $(i,j)\mapsto(j,4-i)$. Each family has binary rank 12 and the
+$12\times12=144$ cross pairs commute. Both syndromes are supplied in their own orientation as the two halves of a
+32-bit word. The geometric automorphism group of the check pattern is the cyclic group $C_4$; the chiral boundary
+excludes reflections.
+
+\paragraph{Noise models.}
+(M1)~\emph{Independent components}: each site carries an $X$ flip and a $Z$ flip independently with probability $p$
+each. (M2)~\emph{Single-site depolarizing}: each site is $I$ with probability $x=1-p$ and each of $X,Y,Z$ with
+probability $y=p/3$; a $Y$ is one fault, so the two components are correlated. (M3)~\emph{Five-round
+phenomenological}: per component, 125 data locations (25 sites $\times$ 5 intervals) and 48 readout locations (12
+checks $\times$ 4 fallible readouts) fail independently with probability $p$; the fifth readout is perfect. A
+decoder fails when the product of the error and the correction lies outside the stabilizer group.
+
+\section{Constructive line-parity recovery}\label{sec:stripe}
+
+For group $g$ write $P[g,k]=\bigoplus_{k'\le k}s[g,k']$ and place $P[g,k]$ on site $(k+1,2g)$. Successive prefixes
+differ by $s[g,k]$, so this placement cancels the syndrome. Because the three groups partition every gap, the XOR of
+$P[0,k],P[1,k],P[2,k]$ equals the error parity of line $k+1$ relative to line $0$. The five line parities are thus
+known up to a common complement. With at most two faults at most two lines are odd, so set the logical bit $h=1$
+when at least three of the four relative parities equal one, and then toggle line $j=0$. The output word holds 12
+prefix bits and $h$ and determines the correction modulo stabilizers.
+
+\begin{theorem}[\lean{Stripe.correct\_two}]\label{thm:two}
+For all site labels $i,j<25$ and Pauli choices $a,b$ (identity padding and repeated positions allowed), the
+residuals of the $X$ and $Z$ sectors after Stripe recovery are products of opposite check generators.
+\end{theorem}
+
+The bound is tight. \lean{Stripe.beyond} shows that $X$ on sites $0,1,2$ leaves the zero-syndrome residual
+$X_0\cdots X_4$, and \lean{Stripe.logical} shows this operator is not a product of generators. \lean{Stripe.compile\_sound}
+states that the packed arithmetic equals the reference recovery for every component input. Stripe is not a
+minimum-weight rule. Among the 62{,}100 weight-three Pauli patterns, Stripe fails on 19{,}400, the C++ union-find
+on 6{,}475, and unit MWPM on 4{,}672. Under (M2) at $p=1\%$ the logical failure rates are $627.04$, $223.29$ and
+$164.55\ppm$ respectively. Every policy in this paper corrects all 2{,}776 patterns of weight 0--2.
+
+\paragraph{One scaled tensor instruction.}
+A $16\times8\times64$ block-scaled FP4 MMA tile holds 16 activation-independent stencil rows indexed $8h+2i+{}$sector.
+Column $c$ carries shots $c$ and $c+8$. Four 16-wide K bands carry the three transverse groups with scale products
+$1,8,64$ (the fourth band is zero), so the accumulator equals $a+8b+64c$ for three counts at most four; bits $0,3,6$
+are the parities and partial sums lie in $[0,292]$. Resident parameters are $16\cdot64/2=512$ E2M1 bytes plus two
+four-byte UE4M3 scale vectors, 520 bytes in total, instead of a 64\,MiB joint table. \lean{ExactTree.every\_tree}
+shows that for any binary reduction tree of at most 4{,}096 certified integer products in $[-64,64]$, rounding each
+product and each partial sum of already rounded children to any nearest finite binary32 value yields the exact
+total; \lean{Storage.rounding} supplies the underlying fact that every integer of magnitude below $2^{24}$ is stored
+exactly by any nearest choice. These theorems concern arithmetic values; they do not verify silicon, the assembler
+or undocumented internal truncation.
+
+\section{The sector policy and its earliest MAP reversal}\label{sec:policy}
+
+Given the 12 prefix coordinates, a correction is fixed by one bit per sector. The augmented syndrome/line-parity map
+has rank 13, so each nonempty fiber is exactly one stabilizer class of $2^{12}$ members, and a complete decision
+table costs $4096$ bits $=512$ bytes shared by both orientations. Stabilizers have even weight and the logical line
+odd weight, so the two minimum weights never tie; the table agrees with unit MWPM on all 4{,}096 inputs, as checked
+against PyMatching, an independent minimum-cost recurrence and a fiber enumerator.
+
+Under (M1) let $A_k,B_k$ count weight-$k$ masks with syndrome $s$ in the lighter class (minimum weight $d_s$) and the
+heavier class. With $t=(1-p)/p$ the decision sign is $F_s(t)=\sum_{k\ge d_s}(A_k-B_k)\,t^{25-k}$; there are 645 distinct
+oriented polynomials. A cubic sufficient test (\lean{Odds.dominance}) covers every syndrome for $p\le1/44$ and all
+but eight for $p\le1/37$. The eight exceptions share one polynomial.
+
+\begin{theorem}[\lean{Switch.bracket}, \lean{Switch.witness\_safe}]\label{thm:switch}
+Let $D=10^{16}$, $L=368755923519537820$ and $H=L+1$. For $t\ge H/D$ the minimum-weight choice is the unique posterior
+maximizer at every syndrome; at $t=L/D$ the opposite choice wins at the eight syndromes
+\[\{1273,\,1277,\,2546,\,2551,\,3058,\,3063,\,3833,\,3837\}.\]
+The earliest decision reversal therefore lies in
+\[
+\frac{10^{16}}{378755923519537821}<p<\frac{10^{16}}{378755923519537820},\qquad p\approx0.0264022273422851.
+\]
+\end{theorem}
+
+The certificate expands $D^nF_s((H+z)/D)$ by shifted Horner iteration and checks that all coefficients are
+nonnegative with positive constant term (\lean{Switch.safe\_ray}); it covers the entire ray without assuming
+monotonicity in $p$. The decimal approximation must not be used to separate the two endpoints.
+
+\section{Joint selectors and the exact optimum}\label{sec:joint}
+
+Under (M2) the two logical bits should be chosen jointly. Writing $N_j(v)$ for the number of weight-$j$ site patterns
+in joint class $v$, the following selectors are frozen at compile time:
+
+\begin{itemize}
+\item \textbf{Paired.} Keep the unique class on the 2{,}124 syndromes reached through weight two; elsewhere maximize
+$N_3$, then $N_4$ on 432 leading ties. This changes 1{,}852 decisions in 470 quarter-turn orbits. $N_4$ is obtained
+without enumerating four faults from the identity
+$\sum_e N_j(v\oplus\sigma(e))=(j+1)N_{j+1}(v)+2jN_j(v)+3(26-j)N_{j-1}(v)$ over the 75 single-site events. The packed
+selector uses 1{,}504 bytes (2{,}024 with the stencil). On the 38{,}252 covered syndromes the selected class is a
+posterior maximizer for all $0<p\le3/94$.
+\item \textbf{Ridge.} Freeze Paired and change only syndromes whose cheapest explanation has four faulty sites,
+choosing the class with the most weight-four explanations; 1{,}089{,}526 patterns of weight 0--4 are enumerated.
+Together with Paired there are 64{,}300 changes in 16{,}092 orbits. The layout uses an odd-multiplier permutation,
+a 12-bit directory, 14-bit suffix words and nibble-length buckets (maximum 14): $260+4+2048+1024+28168=31{,}504$
+bytes, 32{,}024 with the stencil.
+\item \textbf{Shelf.} Rank orbits by summed posterior mass gained over unit matching at $p=1\%$ and keep the best
+49{,}273 entries; $49273\cdot2+1025\cdot2+260+520=101{,}376$ bytes, exactly 99\,KiB including the stencil. Shelf is
+a host reference and capacity endpoint, not a device implementation.
+\end{itemize}
+
+\paragraph{Exact optimum.}
+Let $a,b,c,d$ be the four joint class masses at syndrome $s$. The best syndrome-only success probability, deterministic
+or randomized, is $\sum_s\max(a,b,c,d)$, and with $u=a-b+c-d$, $v=a+b-c-d$, $w=a-b-c+d$,
+\[
+4\max(a,b,c,d)=a+b+c+d+\max(u+v+w,\,-u+v-w,\,u-v-w,\,-u-v+w).
+\]
+The marginal term sums to one regardless of policy, so three unnormalized 24-stage Walsh transforms suffice: for a
+character of support $k$ the signed moment is $(x-y)^k$. With $bp=10^4p$, the arithmetic starts at $2^{98}$ and
+multiplies by $(30000-4\,bp)/30000$ with floor at each of 25 steps. The resulting absolute uncertainty for the optimum
+or any fixed policy is
+\[
+\frac{3\cdot25\cdot2^{24}}{4\cdot2^{98}}=\frac{75}{75557863725914323419136}<10^{-21}
+\]
+(\lean{Envelope.budget}). Partial sums stay within signed 128-bit integers. A second, independent direction
+transforms the implemented decisions instead of the noise and recovers exact 26-term miss spectra; both agree on all
+12 policy/rate combinations.
+
+\begin{table}[ht]
+\centering\small
+\caption{Model (M2), one ideal readout, $p=0.01$. Exact rates; the last column is relative excess over the optimum.}
+\label{tab:optimum}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Decision on the same syndrome & Resident bytes (with stencil) & Logical failure & Excess\\
+\midrule
+Independent unit MWPM & 1{,}032 & 0.000164552497190 & 84.02\%\\
+Paired & 2{,}024 & 0.000098963482918 & 10.67\%\\
+Ridge & 32{,}024 & 0.000089843640822 & 0.471\%\\
+Shelf & 101{,}376 & 0.000089669200210 & 0.276\%\\
+Unrestricted syndrome-only optimum & offline & 0.000089422663133 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ridge removes $1-89.8436/164.5525=45.40\%$ of unit-matching failures and closes
+$(164.5525-89.8436)/(164.5525-89.4227)=99.44\%$ of the gap to the optimum. Moving from Ridge to Shelf costs another
+69{,}352 bytes for $0.174$ fewer failures per million shots. At $p=0.001$ and $p=0.0001$ the frozen Shelf has relative
+excess at most $0.003152\%$ and $0.0000320\%$.
+
+\begin{theorem}[\lean{Paired.all\_rates}, \lean{Tiers}]\label{thm:order}
+For each successive pair among unit MWPM, Paired, Ridge and Shelf, the difference of the 26-term failure polynomials
+factors as $y^3(x-y)^5Q(x,y)$ with $Q$ homogeneous of degree 17, nonnegative integer coefficients and a positive
+$y^{17}$ term. Hence for $0<p<3/4$: Shelf $<$ Ridge $<$ Paired $<$ unit MWPM in logical failure; all agree in
+aggregate at $p\in\{0,3/4\}$; and the strict order reverses for $3/4<p\le1$.
+\end{theorem}
+
+The Lean modules check the factorizations and signs for all nonnegative integer masses, hence all rational rates; the
+supplied spectra are data checked by two independent computations, not derived by the kernel. In addition,
+\lean{Regret.efficiency} shows that, among all policies allowed 16{,}092 arbitrary single-orbit changes from the same
+sector origin, Ridge is within $4.336\times10^{-11}$ absolute of the best (more than $99.99994\%$ of the attainable
+gain in that equal-count family), while remaining $0.471\%$ above the unrestricted optimum. The two statements have
+different competitors.
+
+\section{Correlated matching and the weight-three screen}\label{sec:corr}
+
+The stronger classical comparator is correlated PyMatching~2.4.0 \citep{higgott2023sparse,fowler2013correlated}. We
+express (M2) by three independent mechanisms per site with probability
+$r=(2p/3)/(1+\sqrt{1-4p/3})$, so that $r(1-r)=p/3$, and build a 75-mechanism, 24-detector, 2-observable detector model
+in which each $Y$ is a single mechanism. The matcher fitted at $p=1\%$ is run on all $2^{24}$ inputs; correlations
+change 9{,}528{,}718 decisions, and with correlations disabled it equals unit matching on every input. Exact failure
+polynomials follow from Walsh transforms of the returned decisions.
+
+\begin{table}[ht]
+\centering\small
+\caption{Model (M2), one ideal readout, $p=0.01$. W3/W4 misses are counts of weight-three/four Pauli patterns.}\label{tab:corr}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Decision & W3 misses / 62{,}100 & W4 misses / 1{,}024{,}650 & Failure (ppm)\\
+\midrule
+Two independent unit matchings & 4{,}672 & 239{,}784 & 164.55250\\
+Correlated PyMatching 2.4.0 & 3{,}624 & 203{,}250 & 129.64811\\
+Paired & 2{,}464 & 239{,}488 & 98.96348\\
+Ridge & 2{,}464 & 148{,}400 & 89.84364\\
+Shelf & 2{,}464 & 148{,}400 & 89.66920\\
+Unrestricted optimum & --- & --- & 89.42266\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against the correlated matcher Ridge prevents $1-89.84364/129.64811=30.70\%$ of failures and closes
+$(129.64811-89.84364)/(129.64811-89.42266)=98.95\%$ of the gap to the optimum; Paired prevents $23.67\%$ although it
+loses at weight four in isolation. Refitting the matcher separately at seven rates from $10^{-4}$ to $10^{-2}$ gives
+3{,}684 weight-three misses at the six lower rates and 3{,}624 at $1\%$.
+
+\paragraph{A failure of extrapolation.}
+Against the frozen $1\%$ matcher the polynomial differences again carry the factor $y^3(x-y)^5$, but two of the
+quotients change sign. The matcher has lower failure for $p\in(0.0690225737,\,0.4690661925)$ against Paired and
+$p\in(0.2814322763,\,0.4144909500)$ against Ridge (\lean{Compare.windows\_1}, \lean{windows\_2} give the integer
+signs at both bracket endpoints; uniqueness of the two roots follows from Descartes' rule on paper). Shelf has no
+crossing in $(0,3/4)$. Horner suffixes show uniform improvement for $0<p\le3/44$ (Paired) and $0<p\le3/11$ (Ridge).
+
+\paragraph{A sharp, rate-uniform screen.}
+A competitor's full spectrum is not needed. Each missed triple costs $x^{22}y^3$ before normalization, and the
+condition $x\ge297y$ is exactly $p\le0.01$.
+
+\begin{theorem}[\lean{Third.radius}, \lean{Third.sharp}]\label{thm:third}
+Let $t_1,t_2,t_3$ be the exact 26-term failure polynomials of Paired, Ridge and Shelf. For all integers $x,y$ with
+$y>0$ and $297y\le x$,
+\[
+\mathrm{eval}(t_1)<3334\,x^{22}y^3,\qquad \mathrm{eval}(t_2)<3027\,x^{22}y^3,\qquad \mathrm{eval}(t_3)<3021\,x^{22}y^3 .
+\]
+Moreover each constant is the least one for which this sufficient test holds at $x:y=297:1$: with $3333$, $3026$ and
+$3020$ the inequality fails at $p=0.01$.
+\end{theorem}
+
+Consequently any deterministic syndrome-only decoder on this patch and channel that misses at least 3{,}027 of the
+62{,}100 weight-three faults has strictly higher logical failure than Ridge at every rational $0<p\le0.01$,
+whatever it does at other weights. All seven refitted correlated matchers exceed even 3{,}334 and therefore lose at
+their matched rate. The test is sharp only for a bound using the nonnegative triple term alone; it says nothing about
+randomized decoders without counting expected misses, and nothing about other channels.
+
+\section{Five-round phenomenological extension}\label{sec:five}
+
+\paragraph{Quiet.}
+Under (M3), with no active recovery until the final frame, let $y_1,\dots,y_4$ be noisy readouts and $y_5$ exact. With
+$D$ the single-round Stripe correction, select $q=y_2$ if $y_1=y_2=y_3$, else $q=y_3$ if $y_2=y_3=y_4$, else $q=0$, and
+return $D(q)\oplus D(y_5\oplus q)$. Under a fault budget of two, the middle of a constant triple is correct
+(\lean{Quiet.clean}); \lean{Quiet.five} establishes recovery modulo explicit stabilizer products for every budget-two
+history, and \lean{Quiet.strict} exhibits a weight-four history that endpoint decoding fails and Quiet corrects. The
+tensor kernel reuses the same layer twice, packing eight complete five-round histories per instruction.
+
+\begin{table}[ht]
+\centering\small
+\caption{Left: exhaustive spacetime patterns per component (125 data sites with three labels, 96 check-time flips).
+Right: simulated pair failures per $10^6$ shots on common samples (both components).}\label{tab:five}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrr@{\quad}rrrrrr@{}}
+\toprule
+weight & patterns & endpoint & Quiet & $p$ & endpoint & Quiet & end.\ min & Quiet min & spacetime\\
+\midrule
+0--2 & 110{,}782 & 0 & 0 & .0001 & 1 & 1 & 0 & 0 & 0\\
+3 & 17{,}128{,}130 & 2{,}425{,}000 & 1{,}843{,}000 & .001 & 295 & 221 & 83 & 59 & 17\\
+ & & & & .003 & 6{,}152 & 4{,}904 & 1{,}743 & 1{,}402 & 358\\
+ & & & & .01 & 110{,}279 & 95{,}666 & 43{,}400 & 38{,}051 & 10{,}625\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quiet removes $24\%$ of endpoint failures among exactly-three-fault patterns (582{,}000 rescued, none introduced),
+but full spacetime matching (PyMatching~2.4.0 on 60 detectors and 153 unit edges) is decisively better
+(Table~\ref{tab:five}); at $p=0.01$ Quiet shows 16{,}155 improvements and 1{,}542 regressions against endpoint decoding.
+
+\paragraph{Frontier: a certified classical router.}
+Requiring correctness through weight two and then minimizing weight-three failures per observed history, the
+attainable minimum at $R=3,4,5$ rounds is 2{,}692, 3{,}892 and 5{,}092 out of 156{,}849, 410{,}040 and 848{,}046
+triples, with the loss decomposing as $292R+908(R-1)$. At $R=5$ the unresolved cases reduce to 1{,}792 observations
+whose sign is the sign of an explicit signed polynomial in $z=p/(1-p)$, computed with 4{,}096-state Walsh transforms
+and exact integers through degree 18. A rational tail bound on $0<z\le1/99$ settles 1{,}120 cells at degree 3, 644 at
+degree 4 and 28 at degree 5. Switching the 1{,}008 observations on which unit matching disagrees gives an aggregate
+gain exceeding $1131\,p^3(1-p)^{170}$ on $0<p\le0.01$ (\lean{Bound.interval}). A deletion bound extends the posterior
+certificate to all 532{,}932 observations having an explanation of cost at most three (\lean{Radius.settleThree}).
+The classifier occupies 6{,}144 bytes; outside its certified set it defers to the unmodified matcher. Against a
+merged-odds matcher the margin shrinks to 96 recoverable triples and a component gain between $2.069700624\times10^{-5}$
+and $2.069700630\times10^{-5}$ at $p=0.01$. In 1M-shot samples at $p=0.01$ the pair failures are 10{,}625 (unit),
+10{,}222 (unit with resolution), 9{,}224 (merged) and 9{,}216 (merged with resolution); the last difference is not
+statistically meaningful on its own.
+
+\paragraph{Bridge: deciding without choosing a matching.}
+Outside the certified set, a 180-byte description of the detector graph (interior distances and best terminal edges)
+and a memoized subset recursion over at most ten fired detectors decide whether \emph{all} minimum-cost matchings
+agree on the logical bit; otherwise the original solver is called. For odds $t=(1-p)/p\ge 99$ and at most six
+eligible doubled terminals, one whole edge outweighs all terminal discounts, so the integer price $16n-b$ ($n$ unit
+edges, $b$ doubled terminals) induces exactly the merged-odds order (\lean{Bridge.transfer}). Over
+982{,}438 standalone tests per policy, 1{,}934{,}590 returned predictions agreed with PyMatching~2.4.0 with zero
+disagreements. In host-interface timing at batch 65{,}536 and $p=0.01$, the full CPU pipeline (router, bridge,
+unmodified matcher on leftovers) has median ratio $35.804/8.690=4.120$ against unit matching and
+$38.299/9.974=3.840$ against merged odds; at the $p=0.05$ stress point the ratios are $1.053$ and $0.994$. These are
+Python-interface host timings, not native solver or device results.
+
+\section{Implementation, device parity and a negative timing result}\label{sec:device}
+
+The CPU oracle builds the physical checks, verifies rank 12 per sector and 144 commutations, compares all
+16{,}777{,}216 syndrome pairs (0 differences, peak accumulator 292), and enumerates Pauli faults through weight three;
+release, AddressSanitizer and UndefinedBehaviorSanitizer builds produce identical output.
+
+On an NVIDIA RTX~5070~Ti (\texttt{sm\_120a}, x86-64 host) and an NVIDIA GB10 (\texttt{sm\_121a}, native
+\texttt{aarch64}) every arm returned the expected frame on all 16{,}777{,}216 syndrome pairs. In the joint-selector
+harness (compact and two-probe Paired, Ridge; scalar and tensor variants) one-byte weight, scale and dictionary
+mutations and a row swap changed 16{,}110 / 64{,}996 / 4 / 16{,}436 results identically on both devices, and restoring
+the image gave zero mismatches. Static audit of CUDA~13.0.88 output found one scaled MMA instruction per stencil
+kernel, no stack, spills or local memory instructions.
+
+\begin{table}[ht]
+\centering\small
+\caption{Device-event medians ($\mu$s per batch), 40 samples per arm with 96\,MiB pressure before each launch. Ratio
+$=$ fastest equivalent scalar median / tensor median; values above one favour the tensor path.}\label{tab:timing}
+\begin{tabular}{@{}rrrrr@{\qquad}rrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{RTX 5070 Ti} & \multicolumn{3}{c}{GB10}\\
+rounds & $B$ & tensor & scalar & ratio & tensor & scalar & ratio\\
+\midrule
+1 & 1 & 2.992 & 2.656 & 0.888 & 4.368 & 4.448 & 1.018\\
+1 & 4{,}096 & 2.832 & 2.976 & 1.051 & 4.352 & 4.112 & 0.945\\
+1 & 65{,}536 & 4.608 & 3.392 & 0.736 & 7.664 & 6.688 & 0.873\\
+5 & 1 & 2.768 & 2.720 & 0.983 & 4.432 & 3.296 & 0.744\\
+5 & 65{,}536 & 6.928 & 4.944 & 0.714 & 16.272 & 13.424 & 0.825\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tensor path had a strictly lower median in 7 of 38 cells on \texttt{sm\_120a} and 5 of 38 on \texttt{sm\_121a}. The
+only cell clearing $+3\%$ on all five summaries (ratio of medians, median of paired ratios, both order strata, ratio of
+means) on one device, one round at $B=4{,}096$, reversed on the other device and did not reproduce in a repeated
+\texttt{sm\_120a} run with explicit stream ordering ($2.592/2.896=0.895$). In the joint-selector harness only 3/36 and
+1/36 tensor medians were below the same-layout scalar. \textbf{No portable crossover is demonstrated; scalar shift/XOR
+assembly should be used for this stencil.} The accuracy gains of Sections~\ref{sec:joint}--\ref{sec:corr} come from
+the selectors, not from tensor arithmetic. A separate CPU timing (median ns per pair, dense $B=65{,}536$) gives
+0.76 for scalar Stripe, 2.15 for the 512-byte policy, 401.32 for C++ union-find and 3{,}498.62 for the PyMatching batch
+API; these clocks and language boundaries differ and do not constitute a general algorithmic speedup.
+
+\section{Formalization and dual-ISA replay}\label{sec:lean}
+
+The 19 shipped modules import only Lean's \lean{Init} (or each other) and contain 118 theorem declarations, no
+\texttt{sorry}, no user axioms and no \texttt{native\_decide}; finite checks use \texttt{decide +kernel}. \texttt{\#print
+axioms} reports at most the core principles \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Every module
+is compiled with warnings as errors and replayed by \texttt{leanchecker --fresh}. Table~\ref{tab:modules} lists the
+roles.
+
+\begin{table}[ht]
+\centering\small
+\caption{Lean~4.37.0 modules (pure \lean{Init}).}\label{tab:modules}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}L@{}}
+\toprule
+Module & Content\\
+\midrule
+\lean{Stripe} & Packed counts equal reference recovery; radius-two theorem; weight-three logical witness.\\
+\lean{Quiet} & Clean-center lemma; five-round recovery under budget two; strict separation example.\\
+\lean{Odds}, \lean{Switch} & Cubic dominance test; shifted-Horner ray criterion and the exact reversal bracket.\\
+\lean{Bound}, \lean{Radius} & Frontier aggregate gain on $0<p\le0.01$; deletion-bound posterior settlement.\\
+\lean{Bridge} & Integer price order transfer and logical-mask meaning at maximum gain.\\
+\lean{Storage}, \lean{Writeback}, \lean{ExactTree} & Exact binary32 storage below $2^{24}$; workload application;
+exact rounding of any reduction tree of certified FP4 products.\\
+\lean{Paired}, \lean{Tiers} & Factorization and all-rate signs of the joint gains; strict ordering of frozen
+policies.\\
+\lean{Envelope}, \lean{Regret} & Transform, maximum and selection inequalities, byte and radius arithmetic; Ridge
+efficiency and excess at $1\%$.\\
+\lean{Compare}, \lean{Third} & Correlated-matcher crossing brackets; sharp weight-three screen.\\
+\lean{Hybrid}, \lean{ExportHybrid} & The 1{,}504-byte selector as integers; residual in the stabilizer span for every
+pair of the 76 single-site choices, both sectors.\\
+\lean{Packed} & Semantics of the two-probe, Ridge and Shelf layouts; radius inheritance on the 76$\times$76 domain.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Generated selector module.}
+The offline compilers regenerate \texttt{decoder.dat}, \texttt{ridge.dat} and \texttt{shelf.dat}; a transcriber
+writes their raw integer fields (not decisions) into \texttt{Emitted.lean}, whose checks \lean{Emitted.probe\_ok},
+\lean{ridge\_ok} and \lean{shelf\_ok} reduce the radius-two property on the actual packed bytes. The full replay
+(19 modules, image regeneration with sanitizer cross-checks, all 1{,}504 selector bytes compared, and the generated
+module) completed independently on \texttt{x86\_64} and \texttt{aarch64} Linux with identical SHA-256 digests:
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & SHA-256 (identical on both ISAs)\\
+\midrule
+\texttt{Emitted.lean} & \texttt{1c883cdd1590c9473397cedc293bb29ac40b37979c0d67f7fdde43bb1304e775}\\
+\texttt{decoder.dat} & \texttt{fead9ff7fda49072d67b61108d1e8c081242f6015344ee3c9efe5e39552c7b97}\\
+\texttt{ridge.dat} & \texttt{0954ca19feba7a3175ebb1cf5bad0b41366793d6433e43bdd3d6c9e5b8e26aa1}\\
+\texttt{shelf.dat} & \texttt{a226791826e320c32d07beeef69af655f53849bef6c027b5f0734afe00864a53}\\
+\texttt{bank.csv} & \texttt{ae3e1e483db53abd1bcd0db58101636285c322cdc12b43ae65f35a5f1074f7ca}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The \texttt{bank.csv} digest (the five-round signed polynomial bank) comes from the CPU and paired replays, which
+also matched byte for byte across the two ISAs.
+
+\paragraph{Trust boundary.}
+The kernel checks finite integer evaluations and algebraic identities. It does not verify the C++ enumerators, the
+Walsh transforms that produce the input spectra, the byte emitter, endianness, CUDA code, compiler output, hardware
+rounding, or the physical noise model. Those are covered by independent computations, sanitizer builds, exhaustive
+device parity and mutation controls, which are evidence of a different kind. Fresh replay uses Lean's own checker, not
+a second independent kernel.
+
+\section{Prior-art comparison (dated 2026-12-20)}\label{sec:prior}
+
+Table~\ref{tab:prior} summarizes the dated prior-art audit; titles and author names of all arXiv entries were
+confirmed against the arXiv export API on 2026-12-20. The verdict is that every component technique has prior art that
+must be cited; no collision was found for the specific combination of decoder-specific Lean certificates, exact
+all-$2^{24}$ spectra against the unrestricted optimum, and the matched negative tensor measurement. Priority is
+unassessed.
+
+\begin{table}[ht]
+\centering\small
+\caption{Prior art by family and relation to this work.}\label{tab:prior}
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}P{5.4cm}L@{}}
+\toprule
+Family & Works & Relation\\
+\midrule
+Neural & AlphaQubit \citep{bausch2023alphaqubit}; Google Quantum AI \citep{acharya2024below}; Varbanov et al.\
+\citep{varbanov2023neural}; Lange et al.\ \citep{lange2026modular}; \citep{sayedsalehi2026mamba,gao2026quantispect,chey2026fpga};
+certified training \citep{rahman2026certified} & Learned decoders under circuit-level or experimental noise; the
+certified-training work is the closest conceptual overlap on low-weight guarantees, by a different mechanism.\\
+Lookup / local & LILLIPUT \citep{das2021lilliput}; Chamberland et al.\ \citep{chamberland2022local}; Smith,
+Brown \& Bartlett \citep{smith2022predecoder}; Local Clustering Decoder \citep{ziad2024lcd};
+\citep{malarchick2026window} & Direct prior art for small-code lookup decoding and predecoding with fallback. No
+claim to lookup decoding itself.\\
+MWPM, correlated, ML & Fowler \citep{fowler2013correlated}; Delfosse--Tillich \citep{delfosse2014xz}; Bravyi,
+Suchara \& Vargo \citep{bravyi2014ml}; Criger--Ashraf \citep{criger2017multipath}; Belief-Matching
+\citep{higgott2022belief}; Sparse Blossom / PyMatching~2 \citep{higgott2023sparse};
+\citep{nguyen2026representation,zhuang2026degeneracy,stace2009loss} & Correlated and ML decoding are established;
+here a fixed-patch quantification against the exact optimum. PyMatching~2.4.0 is the external baseline.\\
+Union-find & Delfosse--Nickerson \citep{delfosse2017uf}; weighted UF \citep{huang2020weighted,karil2026wuf};
+Helios \citep{liyanage2023helios}; \citep{yoshida2026ufthreshold,kasamura2026amatlas} & Baseline implemented in C++
+and independently verified; no new UF algorithm.\\
+Lean~4 QEC & Lean-QEC \citep{ehatamm2026leanqec}; QECLean \citep{jain2026qeclean} & General Lean~4 libraries for
+codes and distances; this work certifies one decoder and its packed bytes.\\
+Related ideas & Bacon--Shor line majority \citep{napp2012baconshor}; adaptive repeated measurement
+\citep{tansuwannont2022adaptive} & Line-parity majority and repetition are prior ideas; the clean-center split is not
+a new extraction protocol.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Scope and limitations}\label{sec:scope}
+
+\begin{itemize}
+\item \textbf{Noise models.} Results hold for (M1) and (M2) with one ideal readout, and for (M3) with four fallible
+readouts and a perfect final boundary. \textbf{Circuit-level gate noise, hook errors and circuit-level thresholds are
+explicitly out of scope.} No claim is made about a quantum processor.
+\item \textbf{Fixed patch.} Every table and certificate is specific to the 25-site $d=5$ rotated patch. A fixed-patch
+resident lookup is not a general MWPM replacement and does not scale as stated to larger distance.
+\item \textbf{Radius.} The correction guarantee stops at weight two; weight-three failures are inherent at $d=5$.
+\item \textbf{Proof boundary.} Lean certifies algebra on supplied integers and the packed selector semantics; the
+spectra, transforms, device code and noise model are verified by computation, not by the kernel.
+\item \textbf{Timing.} The tensor instruction is slower than scalar code in most matched cells; host timings for the
+router include a Python interface. No end-to-end latency, energy or throughput claim is made.
+\item \textbf{Comparators.} Matcher results are for PyMatching~2.4.0 with the stated graph, weights and tie order;
+other versions, fits or edge orders may decide ties differently.
+\end{itemize}
+
+\section{Reproducibility}\label{sec:repro}
+
+The repository contains all sources, the 19 Lean modules, evidence logs and \texttt{repro/verify\_all.py}. The script
+(i) checks \texttt{SHA256SUMS} strictly; (ii) requires a working C++20 compiler with \texttt{\_\_int128}, readelf and
+Python~3.10+, and exits with failure before any build if any is missing; (iii) runs the exhaustive CPU oracle with
+sanitizer cross-checks and compares the \texttt{bank.csv} digest; (iv) replays the joint spectra against the shipped
+evidence; and (v) regenerates \texttt{decoder.dat}, \texttt{ridge.dat} and \texttt{shelf.dat} and compares their
+digests. With \texttt{--lean} it additionally requires Lean~4.37.0, replays all modules with
+\texttt{leanchecker --fresh}, generates \texttt{Emitted.lean} and compares its digest. It prints
+\texttt{VERIFY\_ALL=PASS} only if every step succeeds; no GPU is needed. GPU, matcher and timing experiments use
+\texttt{run.sh} modes documented in the repository and require CUDA~13.0, PyMatching~2.4.0 and Stim~1.15.0.
+
+\paragraph{Availability.}
+Source, proofs and evidence: \url{https://github.com/Keven-Crick/rotated-surface-d5-stripe-decoder}, version 1.0.0,
+DOI \nolinkurl{10.5281/zenodo.25457922}. License: Apache-2.0.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

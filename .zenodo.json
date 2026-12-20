@@ -1,0 +1,25 @@
+{
+  "title": "Exact Selectors for the Distance-5 Rotated Surface Code: Line-Parity Recovery, Certified Correlated Lookup, and a Dual-ISA Lean 4 Replay",
+  "description": "Version 1.0.0. Exact decoding study of the 25-qubit distance-5 rotated surface-code patch. A constructive line-parity rule corrects every Pauli error of weight at most two (formalized in Lean 4) and lowers to a 520-byte block-scaled FP4 tensor stencil checked on all 2^24 syndrome pairs on two GPU architectures. Under single-site depolarizing noise with one ideal readout at p = 1%, a 32,024-byte correlated selector (Ridge) reaches 89.84 ppm against 89.42 ppm for the exactly computed unrestricted syndrome-only optimum (0.471% excess) and 129.65 ppm for correlated PyMatching 2.4.0. Integer polynomial certificates give a strict all-rate ordering of the frozen policies for 0 < p < 3/4, the exact earliest MAP reversal of the 512-byte sector policy, and a sharp weight-three screen on 0 < p <= 0.01. A five-round phenomenological extension with a perfect final boundary adds a certified classical router. All 19 pure-Init Lean 4.37.0 modules and the generated selector module replay under leanchecker --fresh with bit-identical outputs on x86_64 and aarch64. Circuit-level gate noise is out of scope; the tensor path is slower than scalar code in most matched cells. Contribution: Rediscovery + Extension and Independent Verification. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "quantum error correction",
+    "surface code",
+    "decoder",
+    "lookup table",
+    "maximum likelihood decoding",
+    "Lean 4",
+    "formal verification",
+    "exact Walsh transform"
+  ]
+}

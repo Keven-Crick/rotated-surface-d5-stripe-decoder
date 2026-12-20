@@ -1,0 +1,21 @@
+Cuda compilation tools, release 13.0, V13.0.88
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe5RidgeEEEvPKjPjjPKT_ registers=26 sass=208 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe8TwoProbeEEEvPKjPjjPKT_ registers=20 sass=72 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe5JointEEEvPKjPjjPKT_ registers=29 sass=200 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8stripe16ILb0EN6stripe5RidgeEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=28 sass=312 OMMA=1 IMMA=0 static_per_OMMA=312.000
+_Z8stripe16ILb0EN6stripe8TwoProbeEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=25 sass=176 OMMA=1 IMMA=0 static_per_OMMA=176.000
+_Z8stripe16ILb0EN6stripe5JointEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=31 sass=304 OMMA=1 IMMA=0 static_per_OMMA=304.000
+_Z8pressureP5uint4 registers=10 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_120a functions=7 static_OMMA=3 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+Cuda compilation tools, release 13.0, V13.0.88
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe5RidgeEEEvPKjPjjPKT_ registers=26 sass=208 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe8TwoProbeEEEvPKjPjjPKT_ registers=20 sass=72 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_ZN38_GLOBAL__N__79c771e0_6_duo_cu_ab01107c6scalarIN6stripe5JointEEEvPKjPjjPKT_ registers=29 sass=200 OMMA=0 IMMA=0 static_per_OMMA=0.000
+_Z8stripe16ILb0EN6stripe5RidgeEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=28 sass=312 OMMA=1 IMMA=0 static_per_OMMA=312.000
+_Z8stripe16ILb0EN6stripe8TwoProbeEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=25 sass=176 OMMA=1 IMMA=0 static_per_OMMA=176.000
+_Z8stripe16ILb0EN6stripe5JointEEvPKjPjjPKNS0_5ImageES4_PKT0_ registers=31 sass=304 OMMA=1 IMMA=0 static_per_OMMA=304.000
+_Z8pressureP5uint4 registers=10 sass=24 OMMA=0 IMMA=0 static_per_OMMA=0.000
+NEEDED libc.so.6 ld-linux-x86-64.so.2
+sm_121a functions=7 static_OMMA=3 static_IMMA=0 stack=0 spills=0 LDL_STL=0 POPC=0 FTZ=0 warnings=0 audit=PASS
+CUDA_ALL=PASS

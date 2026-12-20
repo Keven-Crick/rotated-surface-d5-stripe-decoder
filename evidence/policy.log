@@ -1,0 +1,17 @@
+class_sizes=4096 states=4096 distinct_oriented_polynomials=645 inverse_odds_cubic=43
+failures_by_binary_weight [0, 0, 0, 292, 4333, 25814, 88170, 254740, 539644, 1042924, 1591492, 2240902, 2549751, 2650549, 2216498, 1677268, 1000051, 541931, 225960, 88930, 27316, 8317, 2008, 300, 25, 1]
+cubic_safe_at_inverse_odds_36=4088/4096 exceptional_polynomials=1
+safe_p_upper=10000000000000000/378755923519537821 p=0.026402227342285137906721417
+strict_failure_at=10000000000000000/378755923519537820 p=0.026402227342285137976429178
+strict_failure_polynomials=1 syndromes=8
+witness_descending [1, -40, 122, -265, 567, -842, 1012, -1247, 1247, -1012, 842, -567, 265, -122, 40, -1, 0, 0, 0, 0, 0] syndrome_and_minimum_bit [(1273, 0), (1277, 0), (2546, 1), (2551, 1), (3058, 0), (3063, 0), (3833, 0), (3837, 0)]
+shifted_integer_coefficients=PASS
+patch: 4096 syndromes per slot OK
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007cc7d6e00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007cc7d704c000)
+a6175ae09e1e1dadeb98fccb5bef1e06dcb84f4b4457345d13728d9f4f36dfd2  classrun/comparison.json
+all_curves=PASS
+
+8ea73d7495bd373eb6b0d513a06a460bcb0c6da1164ee3bc99497b3936392e85  timed.json
+14143 timed.json
+timed=PASS

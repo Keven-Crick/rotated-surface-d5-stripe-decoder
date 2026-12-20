@@ -1,0 +1,32 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+posterior_cells=1792 temporal_words=12 resident_bytes=6144
+weight=0 cases=1 errors=0 pending=0 clock_vs_t1=0
+weight=1 cases=173 errors=0 pending=0 clock_vs_t1=0
+weight=2 cases=14878 errors=0 pending=158 clock_vs_t1=0
+weight=3 cases=848046 errors=5092 pending=66648 clock_vs_t1=400
+clock=PASS
+sanitized_clock=PASS
+clock_masks 12
+case vacuum 1 0 [48.555, 16.597] 3.0241355524561975
+case one 1 0 [47.0475, 14.9435] 3.1343238062241534
+case override 1 0 [55.457, 15.5005] 3.6630336142608115
+case dense 1 1 [138.9385, 173.8255] 0.8014632819186349
+case sparse 65536 0 [3768.9455, 214.213] 17.621047296018816
+case mid 65536 0 [6078.603, 568.401] 10.632869797891628
+case high 65536 5904 [36859.883, 13651.482] 2.706439894791468
+case stress 65536 63588 [271621.2955, 276823.3755] 0.9854967540418336
+matched_cpu=PASS
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+clock_masks 12
+0.0001 {'unit_fail': 0, 'compact_fail': 0, 'routed_fail': 0, 'resolved_fail': 0, 'fallback': 5, 'decision_changes': 0, 'resolved_changes': 0, 'outside_shell': 0}
+0.001 {'unit_fail': 17, 'compact_fail': 16, 'routed_fail': 10, 'resolved_fail': 8, 'fallback': 433, 'decision_changes': 13, 'resolved_changes': 15, 'outside_shell': 68}
+0.003 {'unit_fail': 358, 'compact_fail': 748, 'routed_fail': 287, 'resolved_fail': 282, 'fallback': 7450, 'decision_changes': 173, 'resolved_changes': 190, 'outside_shell': 3698}
+0.01 {'unit_fail': 10625, 'compact_fail': 32226, 'routed_fail': 10213, 'resolved_fail': 10222, 'fallback': 200453, 'decision_changes': 1821, 'resolved_changes': 2048, 'outside_shell': 172828}
+routing=PASS
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+44720940ba88219f623b7593008c6a54d593d9b1ca7745bfdba67ba463fe9e01  batch_all.json
+b90aabf1297e6b1d9f15ba1996368ba8e42356470290e1bc8455330d60c2d2dc  routed.json

@@ -1,0 +1,19 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+9730b660d539ac7d6841705bc5acd2cd154c6d2d4dd3380d3d2ef2210ccf8e0d  Stripe.lean
+'Stripe.compile_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.correct_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stripe with --fresh
+fresh_Stripe=PASS
+'Odds.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Odds with --fresh
+odds=PASS
+'Switch.bracket' does not depend on any axioms
+'Switch.safe_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switch.witness_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Switch with --fresh
+witness=PASS
+'Quiet.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.strict' depends on axioms: [propext, Classical.choice]
+replaying Quiet with --fresh
+five=PASS

@@ -1,0 +1,34 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+rounds=3 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=1 patterns=99 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=2 patterns=4851 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=3 weight=3 patterns=156849 end=7884 frontier=2692 safe=3212 rescued=5736 introduced=544
+rounds=4 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=1 patterns=136 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=2 patterns=9180 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=4 weight=3 patterns=410040 end=18688 frontier=3892 safe=4672 rescued=15612 introduced=816
+rounds=5 weight=0 patterns=1 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=1 patterns=173 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=2 patterns=14878 end=0 frontier=0 safe=0 rescued=0 introduced=0
+rounds=5 weight=3 patterns=848046 end=36500 frontier=5092 safe=6132 rescued=32496 introduced=1088
+temporal_frame=PASS
+sanitized=PASS
+
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 3 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 156849 forced_histories 3619
+failure_counts {'minimum': 2692, 'endpoint': 7884, 'guarded': 3212, 'introduced': 544, 'rescued': 5736, 'forced': 876} optimum_breakdown {'other': 876, 'neighbor_mixed': 1816, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 4 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 410040 forced_histories 6952
+failure_counts {'minimum': 3892, 'endpoint': 18688, 'guarded': 4672, 'introduced': 816, 'rescued': 15612, 'forced': 1168} optimum_breakdown {'other': 1168, 'neighbor_mixed': 2724, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+radii Counter({3: 3888, 2: 186, 1: 21, 0: 1}) maximum_local_counts [1, 2, 5]
+time_steps 5 adjacent_entries 3906 nonzero_rivals 224 rivals_larger 68 ties 84
+total_triples 848046 forced_histories 11374
+failure_counts {'minimum': 5092, 'endpoint': 36500, 'guarded': 6132, 'introduced': 1088, 'rescued': 32496, 'forced': 1460} optimum_breakdown {'other': 1460, 'neighbor_mixed': 3632, 'neighbor_clean': 0, 'wide': 0}
+per_history_optimum=PASS no_regression_alternative=PASS
+composite=PASS

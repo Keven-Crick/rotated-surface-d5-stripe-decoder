@@ -1,0 +1,31 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+bridge_limit=0 hit=35931 fallback=29605 image=180 work=2272
+bridge_limit=6 hit=35378 fallback=30158 image=180 work=2272
+bridge_limit=4 hit=25360 fallback=40176 image=180 work=2272
+filter_sanitizer=PASS n=30101
+clock_masks 12
+case vacuum 1 0 [42.685, 13.7265] 3.1316862786510082
+case one 1 0 [50.36, 15.708] 3.176895730557667
+case override 1 0 [55.063, 16.6125] 3.4525803400705968
+case dense 1 1 [144.4795, 179.6565] 0.8030399832605024
+case sparse 65536 0 [3757.547, 210.233] 17.83336549460184
+case mid 65536 0 [6309.349, 568.566] 11.10649614729205
+case high 65536 2338 [38298.5715, 9974.497] 3.8355291794622186
+case stress 65536 60760 [254789.3065, 256227.6525] 0.9779025475928449
+matched_cpu=PASS
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632
+clock_masks 12
+case vacuum 1 0 [37.2235, 12.1635] 3.145329709333632
+case one 1 0 [38.9465, 13.47] 2.885855304589633
+case override 1 0 [45.806, 12.1615] 3.7016673753328053
+case dense 1 1 [122.991, 153.7965] 0.7953813087258952
+case sparse 65536 0 [3638.308, 207.3045] 17.750500612809464
+case mid 65536 0 [5876.0865, 553.4625] 10.653973610332901
+case high 65536 485 [35804.1315, 8690.3865] 4.161198879561558
+case stress 65536 46683 [259016.0965, 246034.8965] 1.050145065263435
+matched_cpu=PASS
+projection_bytes=512 nearest_vs_stripe=1579 ties=0 radius=6 strict_MAP_at_p_le_0.01=4096/4096 max_inverse_odds_needed=43 first_term_dangers=0
+keys=207 singles=21 pairs=186 choose_direct=3754 uncontested=3682 bytes=5632

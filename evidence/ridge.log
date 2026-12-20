@@ -1,0 +1,18 @@
+weight=0 events=1 first=1 sector=0 paired=0 ridge=0 genie=0
+weight=1 events=75 first=67 sector=0 paired=0 ridge=0 genie=0
+weight=2 events=2700 first=2056 sector=0 paired=0 ridge=0 genie=0
+weight=3 events=62100 first=36128 sector=4672 paired=2464 ridge=2464 genie=1848
+weight=4 events=1024650 first=374877 sector=239784 paired=239488 ridge=148400 genie=124616
+changed=62448 orbits=15622 gain=91088 max_per_case=8 ties=80 no_match=49188 obstructed=0
+margin=1 orbits=10548
+margin=2 orbits=3858
+margin=3 orbits=618
+margin=4 orbits=418
+margin=5 orbits=110
+margin=6 orbits=55
+margin=7 orbits=5
+margin=8 orbits=10
+pairs=16777216 mm=0 changed=64300 codes=16092 max_bucket=14 seed_index=0 policy_bytes=31504 image_bytes=32024 neg_changed=4
+0954ca19feba7a3175ebb1cf5bad0b41366793d6433e43bdd3d6c9e5b8e26aa1  ridge.dat
+ridge_sanitizer=PASS
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

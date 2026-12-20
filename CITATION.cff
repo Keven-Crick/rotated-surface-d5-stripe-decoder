@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite it as below."
+title: "Exact Selectors for the Distance-5 Rotated Surface Code: Line-Parity Recovery, Certified Correlated Lookup, and a Dual-ISA Lean 4 Replay"
+version: "1.0.0"
+doi: "10.5281/zenodo.25457922"
+date-released: "2026-12-20"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/rotated-surface-d5-stripe-decoder"
+type: software
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+keywords:
+  - quantum error correction
+  - surface code
+  - decoder
+  - lookup table
+  - maximum likelihood decoding
+  - Lean 4
+  - formal verification

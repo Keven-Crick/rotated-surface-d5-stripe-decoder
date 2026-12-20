@@ -1,0 +1,5 @@
+'Radius.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radius.settleThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radius.settleTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Radius with --fresh
+radius=PASS

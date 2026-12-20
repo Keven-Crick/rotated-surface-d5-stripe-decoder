@@ -1,0 +1,669 @@
+{
+  "versions": {
+    "pymatching": "2.4.0",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4"
+  },
+  "seed": 251735,
+  "chunk": 65536,
+  "shots_total": 4000000,
+  "mask_bits_low_first": [
+    "end_stripe",
+    "quiet_stripe",
+    "end_min",
+    "quiet_min",
+    "spacetime"
+  ],
+  "component_exhaustive": [
+    {
+      "weight": 0,
+      "patterns": 1,
+      "failures": {
+        "end_stripe": 0,
+        "quiet_stripe": 0,
+        "end_min": 0,
+        "quiet_min": 0,
+        "spacetime": 0
+      }
+    },
+    {
+      "weight": 1,
+      "patterns": 173,
+      "failures": {
+        "end_stripe": 0,
+        "quiet_stripe": 0,
+        "end_min": 0,
+        "quiet_min": 0,
+        "spacetime": 0
+      }
+    },
+    {
+      "weight": 2,
+      "patterns": 14878,
+      "failures": {
+        "end_stripe": 0,
+        "quiet_stripe": 0,
+        "end_min": 0,
+        "quiet_min": 0,
+        "spacetime": 0
+      }
+    },
+    {
+      "weight": 3,
+      "patterns": 848046,
+      "failures": {
+        "end_stripe": 156250,
+        "quiet_stripe": 118750,
+        "end_min": 36500,
+        "quiet_min": 27740,
+        "spacetime": 6224
+      }
+    }
+  ],
+  "paired_curves": [
+    {
+      "p": 0.0001,
+      "shots": 1000000,
+      "sampled_faults_XZ": [
+        17464,
+        17454
+      ],
+      "scores": {
+        "end_stripe": {
+          "failed_X": 1,
+          "failed_Z": 0,
+          "failed_both": 0,
+          "failed_pair": 1,
+          "pair_rate": 1e-06,
+          "pair_wilson95": [
+            1.765245767453717e-07,
+            5.664911804311443e-06
+          ]
+        },
+        "quiet_stripe": {
+          "failed_X": 1,
+          "failed_Z": 0,
+          "failed_both": 0,
+          "failed_pair": 1,
+          "pair_rate": 1e-06,
+          "pair_wilson95": [
+            1.765245767453717e-07,
+            5.664911804311443e-06
+          ]
+        },
+        "end_min": {
+          "failed_X": 0,
+          "failed_Z": 0,
+          "failed_both": 0,
+          "failed_pair": 0,
+          "pair_rate": 0.0,
+          "pair_wilson95": [
+            0,
+            3.841444063944941e-06
+          ]
+        },
+        "quiet_min": {
+          "failed_X": 0,
+          "failed_Z": 0,
+          "failed_both": 0,
+          "failed_pair": 0,
+          "pair_rate": 0.0,
+          "pair_wilson95": [
+            0,
+            3.841444063944941e-06
+          ]
+        },
+        "spacetime": {
+          "failed_X": 0,
+          "failed_Z": 0,
+          "failed_both": 0,
+          "failed_pair": 0,
+          "pair_rate": 0.0,
+          "pair_wilson95": [
+            0,
+            3.841444063944941e-06
+          ]
+        }
+      },
+      "paired_discordance": [
+        {
+          "A": "quiet_stripe",
+          "B": "end_stripe",
+          "only_A_failed": 0,
+          "only_B_failed": 0
+        },
+        {
+          "A": "quiet_min",
+          "B": "end_min",
+          "only_A_failed": 0,
+          "only_B_failed": 0
+        },
+        {
+          "A": "quiet_stripe",
+          "B": "spacetime",
+          "only_A_failed": 1,
+          "only_B_failed": 0
+        },
+        {
+          "A": "quiet_min",
+          "B": "spacetime",
+          "only_A_failed": 0,
+          "only_B_failed": 0
+        }
+      ],
+      "pair_failure_mask_counts": [
+        999999,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight3_pair_bounds": {
+        "end_stripe": [
+          3.0723211668567087e-07,
+          3.143437280930801e-07
+        ],
+        "quiet_stripe": [
+          2.334964129853663e-07,
+          2.4060802465496543e-07
+        ],
+        "end_min": [
+          7.176942668252876e-08,
+          7.888103892719777e-08
+        ],
+        "quiet_min": [
+          5.454476451360065e-08,
+          6.165637681951723e-08
+        ],
+        "spacetime": [
+          1.2238162145756376e-08,
+          1.9349774602107036e-08
+        ]
+      },
+      "exact_end_pair": {
+        "end_stripe": 3.0909927685184256e-07,
+        "end_min": 7.26516368640172e-08
+      }
+    },
+    {
+      "p": 0.001,
+      "shots": 1000000,
+      "sampled_faults_XZ": [
+        173390,
+        173576
+      ],
+      "scores": {
+        "end_stripe": {
+          "failed_X": 149,
+          "failed_Z": 146,
+          "failed_both": 0,
+          "failed_pair": 295,
+          "pair_rate": 0.000295,
+          "pair_wilson95": [
+            0.0002632064382801312,
+            0.0003306327393318161
+          ]
+        },
+        "quiet_stripe": {
+          "failed_X": 112,
+          "failed_Z": 109,
+          "failed_both": 0,
+          "failed_pair": 221,
+          "pair_rate": 0.000221,
+          "pair_wilson95": [
+            0.00019372299942550529,
+            0.0002521167467201635
+          ]
+        },
+        "end_min": {
+          "failed_X": 38,
+          "failed_Z": 45,
+          "failed_both": 0,
+          "failed_pair": 83,
+          "pair_rate": 8.3e-05,
+          "pair_wilson95": [
+            6.696208083117177e-05,
+            0.00010287872555305857
+          ]
+        },
+        "quiet_min": {
+          "failed_X": 25,
+          "failed_Z": 34,
+          "failed_both": 0,
+          "failed_pair": 59,
+          "pair_rate": 5.9e-05,
+          "pair_wilson95": [
+            4.574419378735198e-05,
+            7.609679698619343e-05
+          ]
+        },
+        "spacetime": {
+          "failed_X": 8,
+          "failed_Z": 9,
+          "failed_both": 0,
+          "failed_pair": 17,
+          "pair_rate": 1.7e-05,
+          "pair_wilson95": [
+            1.0614492680504599e-05,
+            2.722682077434217e-05
+          ]
+        }
+      },
+      "paired_discordance": [
+        {
+          "A": "quiet_stripe",
+          "B": "end_stripe",
+          "only_A_failed": 0,
+          "only_B_failed": 74
+        },
+        {
+          "A": "quiet_min",
+          "B": "end_min",
+          "only_A_failed": 0,
+          "only_B_failed": 24
+        },
+        {
+          "A": "quiet_stripe",
+          "B": "spacetime",
+          "only_A_failed": 208,
+          "only_B_failed": 4
+        },
+        {
+          "A": "quiet_min",
+          "B": "spacetime",
+          "only_A_failed": 47,
+          "only_B_failed": 5
+        }
+      ],
+      "pair_failure_mask_counts": [
+        999696,
+        50,
+        0,
+        166,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        42,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ],
+      "weight3_pair_bounds": {
+        "end_stripe": [
+          0.00026360545709292886,
+          0.000326585127394691
+        ],
+        "quiet_stripe": [
+          0.00020034331645369847,
+          0.000263324979394972
+        ],
+        "end_min": [
+          6.15813453068298e-05,
+          0.00012456737877076512
+        ],
+        "quiet_min": [
+          4.680199536566669e-05,
+          0.00010978849431019189
+        ],
+        "spacetime": [
+          1.0501018846559906e-05,
+          7.348866108793118e-05
+        ]
+      },
+      "exact_end_pair": {
+        "end_stripe": 0.00028029571119355626,
+        "end_min": 6.957064646200434e-05
+      }
+    },
+    {
+      "p": 0.003,
+      "shots": 1000000,
+      "sampled_faults_XZ": [
+        519289,
+        518377
+      ],
+      "scores": {
+        "end_stripe": {
+          "failed_X": 3054,
+          "failed_Z": 3107,
+          "failed_both": 9,
+          "failed_pair": 6152,
+          "pair_rate": 0.006152,
+          "pair_wilson95": [
+            0.006000630082917951,
+            0.006307164096018233
+          ]
+        },
+        "quiet_stripe": {
+          "failed_X": 2458,
+          "failed_Z": 2453,
+          "failed_both": 7,
+          "failed_pair": 4904,
+          "pair_rate": 0.004904,
+          "pair_wilson95": [
+            0.0047689724304666725,
+            0.005042831336713895
+          ]
+        },
+        "end_min": {
+          "failed_X": 863,
+          "failed_Z": 881,
+          "failed_both": 1,
+          "failed_pair": 1743,
+          "pair_rate": 0.001743,
+          "pair_wilson95": [
+            0.0016631360953548674,
+            0.001826691957435071
+          ]
+        },
+        "quiet_min": {
+          "failed_X": 694,
+          "failed_Z": 709,
+          "failed_both": 1,
+          "failed_pair": 1402,
+          "pair_rate": 0.001402,
+          "pair_wilson95": [
+            0.0013305544316636712,
+            0.0014772762409911188
+          ]
+        },
+        "spacetime": {
+          "failed_X": 168,
+          "failed_Z": 190,
+          "failed_both": 0,
+          "failed_pair": 358,
+          "pair_rate": 0.000358,
+          "pair_wilson95": [
+            0.0003227921528238025,
+            0.00039704654076619264
+          ]
+        }
+      },
+      "paired_discordance": [
+        {
+          "A": "quiet_stripe",
+          "B": "end_stripe",
+          "only_A_failed": 25,
+          "only_B_failed": 1273
+        },
+        {
+          "A": "quiet_min",
+          "B": "end_min",
+          "only_A_failed": 2,
+          "only_B_failed": 343
+        },
+        {
+          "A": "quiet_stripe",
+          "B": "spacetime",
+          "only_A_failed": 4661,
+          "only_B_failed": 115
+        },
+        {
+          "A": "quiet_min",
+          "B": "spacetime",
+          "only_A_failed": 1152,
+          "only_B_failed": 108
+        }
+      ],
+      "pair_failure_mask_counts": [
+        993534,
+        973,
+        18,
+        3622,
+        25,
+        295,
+        3,
+        20,
+        0,
+        0,
+        1,
+        0,
+        154,
+        0,
+        2,
+        995,
+        92,
+        4,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        18,
+        1,
+        0,
+        230
+      ],
+      "weight3_pair_bounds": {
+        "end_stripe": [
+          0.005056391169741873,
+          0.008946536543546092
+        ],
+        "quiet_stripe": [
+          0.003844026105252102,
+          0.007736543200499463
+        ],
+        "end_min": [
+          0.0011823202052588194,
+          0.005080039276204802
+        ],
+        "quiet_min": [
+          0.0008986271370838024,
+          0.004796900242158902
+        ],
+        "spacetime": [
+          0.0002016593487147579,
+          0.004101293252685074
+        ]
+      },
+      "exact_end_pair": {
+        "end_stripe": 0.006110010396220488,
+        "end_min": 0.001702676559088845
+      }
+    },
+    {
+      "p": 0.01,
+      "shots": 1000000,
+      "sampled_faults_XZ": [
+        1730223,
+        1729588
+      ],
+      "scores": {
+        "end_stripe": {
+          "failed_X": 56849,
+          "failed_Z": 56675,
+          "failed_both": 3245,
+          "failed_pair": 110279,
+          "pair_rate": 0.110279,
+          "pair_wilson95": [
+            0.10966656281873621,
+            0.11089443136410788
+          ]
+        },
+        "quiet_stripe": {
+          "failed_X": 49171,
+          "failed_Z": 48933,
+          "failed_both": 2438,
+          "failed_pair": 95666,
+          "pair_rate": 0.095666,
+          "pair_wilson95": [
+            0.09509106283846772,
+            0.0962440436144206
+          ]
+        },
+        "end_min": {
+          "failed_X": 21905,
+          "failed_Z": 21981,
+          "failed_both": 486,
+          "failed_pair": 43400,
+          "pair_rate": 0.0434,
+          "pair_wilson95": [
+            0.043002396821726525,
+            0.04380111118499268
+          ]
+        },
+        "quiet_min": {
+          "failed_X": 19183,
+          "failed_Z": 19234,
+          "failed_both": 366,
+          "failed_pair": 38051,
+          "pair_rate": 0.038051,
+          "pair_wilson95": [
+            0.03767779189504209,
+            0.038427757207445706
+          ]
+        },
+        "spacetime": {
+          "failed_X": 5263,
+          "failed_Z": 5387,
+          "failed_both": 25,
+          "failed_pair": 10625,
+          "pair_rate": 0.010625,
+          "pair_wilson95": [
+            0.010425919178666396,
+            0.010827840634711193
+          ]
+        }
+      },
+      "paired_discordance": [
+        {
+          "A": "quiet_stripe",
+          "B": "end_stripe",
+          "only_A_failed": 1542,
+          "only_B_failed": 16155
+        },
+        {
+          "A": "quiet_min",
+          "B": "end_min",
+          "only_A_failed": 252,
+          "only_B_failed": 5601
+        },
+        {
+          "A": "quiet_stripe",
+          "B": "spacetime",
+          "only_A_failed": 89048,
+          "only_B_failed": 4007
+        },
+        {
+          "A": "quiet_min",
+          "B": "spacetime",
+          "only_A_failed": 31033,
+          "only_B_failed": 3607
+        }
+      ],
+      "pair_failure_mask_counts": [
+        876097,
+        12090,
+        950,
+        63659,
+        833,
+        3845,
+        181,
+        687,
+        14,
+        10,
+        58,
+        17,
+        7358,
+        80,
+        91,
+        23405,
+        2562,
+        48,
+        15,
+        927,
+        6,
+        38,
+        3,
+        8,
+        14,
+        8,
+        99,
+        32,
+        1295,
+        36,
+        145,
+        5389
+      ],
+      "weight3_pair_bounds": {
+        "end_stripe": [
+          0.05580122135897766,
+          0.23446241262847944
+        ],
+        "quiet_stripe": [
+          0.04255502178512582,
+          0.22253050009081157
+        ],
+        "end_min": [
+          0.013178560488218496,
+          0.19603670835993445
+        ],
+        "quiet_min": [
+          0.010023678144257924,
+          0.19318884346762646
+        ],
+        "spacetime": [
+          0.0022533974302122194,
+          0.18617264808346168
+        ]
+      },
+      "exact_end_pair": {
+        "end_stripe": 0.10999301496020604,
+        "end_min": 0.04376747420378464
+      }
+    }
+  ]
+}
